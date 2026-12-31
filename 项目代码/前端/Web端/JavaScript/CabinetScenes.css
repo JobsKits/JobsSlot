@@ -1,0 +1,604 @@
+/* 金矿快车与秦皇秘藏的奖池、转轴和奖励上屏都在原机柜内。 */
+.machine[data-scene] {
+  --nickel:linear-gradient(111deg,#73320f,#f9a63a 10%,#fff4b6 27%,#bd5914 44%,#ffc550 55%,#ffefab 76%,#94430a);
+  --gilt:linear-gradient(#fffee1 1%,#ffe672 20%,#ffaf24 47%,#fffbbb 52%,#ffdd48 65%,#f69512 92%);
+  --face:"Arial Black",Impact,Arial,sans-serif;
+}
+[data-scene] .marquee .meters {
+  display:grid;position:absolute;z-index:2;inset:1.4cqw 5.3cqw auto;height:34.3cqw;width:auto;
+  grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr .8fr;gap:.52cqw .8cqw;
+  align-items:stretch;align-content:stretch;padding:0;
+}
+[data-scene] .meters .meter[data-tier] {
+  flex-direction:row;gap:.65cqw;justify-content:center;align-items:center;
+  width:auto;margin:0;padding:0;min-height:0;min-width:0;
+  border:.17cqw solid transparent;border-radius:.42cqw;background:linear-gradient(#1c0c20,#090721 49%,#29112c) padding-box,var(--nickel) border-box;
+  color:var(--tier);font:900 5.25cqw/.96 var(--face);font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 0 .27cqw var(--tier),.04cqw .19cqw .18cqw #1b0b23;
+  text-shadow:0 .09em .14em #000;letter-spacing:-.018em;
+}
+[data-scene] .meter[data-tier=GRAND] {--tier:#ff3241;}
+[data-scene] .meter[data-tier=MAJOR] {--tier:#00ed87;}
+[data-scene] .meter[data-tier=MINOR] {--tier:#358cff;}
+[data-scene] .meter[data-tier=MINI] {--tier:#ff8134;}
+[data-scene] .meters .meter::before,[data-scene] .meters .meter::after {content:none;}
+[data-scene] .meters .meter small {
+  display:grid;place-items:center;position:relative;flex:none;line-height:1.14;
+  color:var(--tier);font-size:2.98cqw;font-weight:1000;letter-spacing:0;
+  -webkit-text-stroke:.11em #270b04;paint-order:stroke fill;text-shadow:0 .1em .14em #1d0609;
+}
+[data-scene] .meters .meter b {
+  font-weight:1000;color:var(--tier);white-space:nowrap;
+  -webkit-text-stroke:.035em #ffefbc;paint-order:stroke fill;
+  text-shadow:0 .065em 0 #180806,0 0 .32em #ffffff29;
+}
+[data-scene=qin] .meters .meter:nth-child(-n+2) {grid-column:span 2;font-size:7.5cqw;}
+[data-scene=qin] .meter:nth-child(-n+2) small {font-size:3.54cqw;}
+[data-scene=qin] .meters .meter small {
+  position:absolute;left:-1.4cqw;top:-5%;height:110%;width:22%;
+}
+[data-scene=qin] .meter:nth-child(4) small {left:auto;right:-1.4cqw;}
+[data-scene=qin] .meter:nth-child(n+3) small {width:29%;}
+[data-scene=qin] .meter:nth-child(3) b {margin-left:29%;}
+[data-scene=qin] .meter:nth-child(4) b {margin-right:29%;}
+[data-scene=qin] .meter small::before,[data-scene=qin] .meter:nth-child(-n+2)::after {
+  content:"";position:absolute;aspect-ratio:1;height:106%;border-radius:50%;z-index:-1;
+  background:radial-gradient(#ffdb75 30%,#fa9327 54%,#fffacc 62%,#f4ac34 64%,#f4c14a00 71%);
+  filter:drop-shadow(0 0 .3cqw #ffc227);pointer-events:none;
+}
+[data-scene=qin] .meter small {isolation:isolate;}
+[data-scene=qin] .meters .meter:nth-child(-n+2)::after {
+  content:attr(data-tier);display:grid;place-items:center;z-index:auto;inset:auto -1.4cqw auto auto;
+  text-align:center;font-size:3.54cqw;width:22%;background:radial-gradient(circle closest-side,#ffdb75 30%,#fa9327 72%,#fffacc 86%,#f4ac34 90%,#f4c14a00 100%);
+  background-position:center;color:var(--tier);font-weight:1000;-webkit-text-stroke:.12em #301005;paint-order:stroke fill;
+}
+[data-scene=qin] .meters .meter[data-tier=GRAND]:lang(zh)::after {content:"特奖";}
+[data-scene=qin] .meters .meter[data-tier=MAJOR]:lang(zh)::after {content:"大奖";}
+[data-scene=qin] .meter small:lang(en),
+[data-scene=qin] .meters .meter:nth-child(-n+2):lang(en)::after {padding-bottom:1.95cqw;}
+[data-scene=qin] .meter small:lang(en)::after,
+[data-scene=qin] .meters .meter:nth-child(-n+2):lang(en)::before {
+  content:"JACKPOT";position:absolute;text-align:center;z-index:1;top:58%;left:0;right:0;
+  color:#fff6b4;font:1000 1.76cqw/1 var(--face);letter-spacing:.02em;
+  -webkit-text-stroke:.18em #3d1304;paint-order:stroke fill;text-shadow:0 .14em .1em #782100;
+}
+[data-scene=qin] .meters .meter:nth-child(-n+2):lang(en)::before {left:auto;right:-1.4cqw;width:22%;}
+[data-scene=qin] .meter:nth-child(n+3) small:lang(en)::after {content:"BONUS";}
+[data-scene=qin] .sign {
+  inset:auto auto .35% 19%;width:62%;filter:drop-shadow(0 .19cqw .14cqw #3b0600);
+}
+[data-scene=qin] .frame {background:var(--nickel);}
+[data-scene=qin] .frame .reels {
+  background:var(--nickel);border-radius:.28cqw;gap:.34cqw;
+  box-shadow:0 0 0 .22cqw #632707,0 0 0 .55cqw #ffe69c;
+}
+[data-scene=qin] .frame .reel {
+  background:linear-gradient(90deg,#01083799,transparent 15% 85%,#01083799),
+    linear-gradient(#071065,#0c2fdc 38%,#091da9 72%,#060850);
+}
+[data-scene=qin] .frame .hot {
+  background:radial-gradient(#ffcb4144,#fff25010 54%,#ffe68346);
+  box-shadow:inset 0 0 0 .24cqw #ffde63,inset 0 0 1.5cqw #ffcf40;
+}
+[data-scene=qin] .frame .cell .symbol:not(.cash) {filter:drop-shadow(0 .4cqw .3cqw #020525);}
+.imperial-free {
+  position:absolute;z-index:2;bottom:1%;left:21%;width:58%;padding:.9cqw;
+  background:linear-gradient(#221981,#070755);border:.18cqw solid #ffd66b;
+  font:900 3.85cqw/1.1 var(--face);text-align:center;letter-spacing:.045em;
+}
+[data-scene=qin] .marquee:has(.imperial-free) .sign {bottom:6%;width:48%;left:26%;}
+/* 门钉与狮首门环取自宫门图集。金瓦檐固定在门框上，双扇各绕外侧立轴向内开。 */
+.gate-pair {
+  display:flex;position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;
+  perspective:31cqw;background-color:#41070a;
+  box-shadow:inset 0 0 0 .21cqw #ffca4d;
+}
+.gate-pair::before,.gate-pair::after {
+  content:"";position:absolute;left:0;right:0;top:0;z-index:1;
+}
+.gate-pair::before {
+  height:13%;
+  background:linear-gradient(#fff3a5,#ffb926 20%,#9b4004 35%,transparent 40%,#ffcf3c55 59%,#8f2905 78%,#ffec92 84%,#d68512 92%,#5b1701),
+    repeating-linear-gradient(90deg,#883107 0%,#ec850e 1%,#fff27f 2.5%,#f99e07 4%,#a44900 5%);
+  clip-path:polygon(0 25%,5% 45%,11% 43%,17% 4%,83% 4%,89% 43%,95% 45%,100% 25%,97% 81%,86% 100%,14% 100%,3% 81%);
+}
+.gate-pair::after {
+  top:11%;height:3%;margin-inline:4%;background:var(--nickel);
+  box-shadow:0 .14cqw .34cqw #480900;
+}
+.gate-pair i {
+  width:50%;height:90%;align-self:end;transform-origin:left;backface-visibility:hidden;
+  background:var(--palace-doors) 67.35% 95.1%/443% 220% no-repeat;
+}
+.gate-pair i+i {transform-origin:right;background-position:96.5% 95.1%;--swing:-98deg;}
+.gate-pair.opening {animation:palace-back var(--swing-time,.68s) var(--delay) both;}
+.gate-pair.opening i {animation:palace-open var(--swing-time,.68s) var(--delay) cubic-bezier(.3,.08,.14,1) both;}
+.gate-pair.last-gate {animation-name:palace-light;}
+.gate-pair.last-gate i {animation-name:palace-peek;animation-timing-function:ease-in-out;}
+@keyframes palace-open {
+  from {transform:rotateY(0);}
+  to {transform:rotateY(var(--swing,98deg));}
+}
+@keyframes palace-back {
+  0% {background-color:#41070a;}
+  55%,100% {background-color:transparent;}
+  0%,68% {opacity:1;}
+  100% {opacity:0;}
+}
+/* 末格先从窄缝透光，稍微回收，再顺着两侧门轴推到底。 */
+@keyframes palace-peek {
+  0% {transform:rotateY(0);}
+  28% {transform:rotateY(calc(var(--swing,98deg) * .22));}
+  44%,56% {
+    transform:rotateY(calc(var(--swing,98deg) * .18));
+    animation-timing-function:cubic-bezier(.32,.03,.18,1);
+  }
+  100% {transform:rotateY(var(--swing,98deg));}
+}
+@keyframes palace-light {
+  0% {background-color:#41070a;}
+  28% {background-color:#fff4b4;}
+  44% {background-color:#ffc45b;}
+  56% {background-color:#fff8c8;}
+  76%,100% {background-color:transparent;}
+  0%,80% {opacity:1;}
+  100% {opacity:0;}
+}
+
+/* 收集模式保留奖池节点，金矿仅在中央的铆钉牌显示累计积分。 */
+[data-scene$="-hold"] .marquee {isolation:isolate;}
+[data-scene$="-hold"] .marquee .meters {
+  inset:8% 1.1% 28%;height:auto;display:grid;grid-template-columns:20% 20%;grid-template-rows:1fr 1fr;
+  justify-content:space-between;gap:1cqw 0;
+}
+[data-scene$="-hold"] .meters .meter[data-tier] {flex-direction:column;gap:.3cqw;font-size:2.7cqw;}
+[data-scene$="-hold"] .marquee .sign {display:none;}
+[data-scene$="-hold"] .scene-plate {
+  position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;justify-content:space-between;
+  pointer-events:none;
+}
+.machine[data-scene=rail-hold] {width:min(98vw,95svh,1750px);}
+[data-scene=rail-hold] .marquee .meters {visibility:hidden;pointer-events:none;}
+/* 列车结算后仍由上屏显示得分，底部沿用同一位置，避免旋转键下跳。 */
+.locked [data-scene=qin-hold] .strip,[data-scene=rail-hold] .strip {
+  position:absolute;clip-path:inset(50%);pointer-events:none;
+}
+[data-scene=rail-hold] .track {height:28%;top:58%;z-index:-1;}
+[data-scene=rail-hold] .marquee {
+  height:32.6cqw;
+  background:repeating-linear-gradient(0deg,#ffe28806,#ffffff00 .38cqw,#45000020 .4cqw .46cqw),
+    radial-gradient(ellipse at 50% 100%,#c13814,#65121b 55%,#1e0c1e) !important;
+}
+[data-scene=rail-hold] .marquee::after,[data-scene=rail-hold] .marquee::before,
+[data-scene=rail-hold] .marquee :is(.miner,.sunset,.engine-light) {display:none;}
+.rail-sign {
+  margin-top:1.08cqw;position:relative;width:96%;height:19.1cqw;display:grid;place-items:center;
+  border:1.27cqw solid transparent;
+  background:linear-gradient(155deg,#100910,#28161c 55%,#0d0a0f) padding-box,var(--brass) border-box;
+  box-shadow:0 .36cqw .23cqw #200203,inset 0 0 0 .24cqw #823914,inset 0 0 1.4cqw #000;
+}
+.rail-sign[data-remaining="0"] {
+  background:radial-gradient(ellipse,#de480d,#a0100e 48%,#480820) padding-box,var(--brass) border-box;
+}
+.rail-sign::before,.rail-sign::after {
+  content:"";position:absolute;left:0;right:0;top:-1.25cqw;height:1.22cqw;
+  background:radial-gradient(circle at center,#fffbd5 1%,#ffea99 5%,#7c3704 12%,#f8c959 15%,transparent 17%) center / 4.95cqw 100%;
+}
+.rail-sign::after {top:auto;bottom:-1.26cqw;}
+.rail-sign i {
+  content:"";position:absolute;top:-.3cqw;left:-.3cqw;width:6.65cqw;aspect-ratio:1;
+  background:radial-gradient(circle at 42.5% 42.5%,#fffbd2 0 2%,#9c5007 6%,#ffb328 7%,transparent 9%),
+    linear-gradient(125deg,#93470e,#ee9e32,#ffefac 44%,#ffc151 52%,#914007);
+  clip-path:polygon(0 70%,70% 0,100% 0,0 100%);
+}
+.rail-sign i:nth-child(even) {left:auto;right:-.3cqw;transform:scaleX(-1);}
+.rail-sign i:nth-child(n+3) {top:auto;bottom:-.3cqw;scale:1 -1;}
+.rail-sign b {
+  font:1000 15.1cqw/.97 var(--face);letter-spacing:-.045em;font-variant-numeric:tabular-nums;
+  color:transparent;background:var(--gilt);background-clip:text;-webkit-text-stroke:.045cqw #fff397;
+  filter:drop-shadow(0 .28cqw #7e330a) drop-shadow(0 .27cqw #120607);transform:scaleX(.84);
+}
+.rail-sign span {
+  position:absolute;bottom:-2.06cqw;font:1000 3.33cqw/1.06 var(--face);letter-spacing:.025em;
+  color:transparent;background:var(--gilt);background-clip:text;z-index:1;
+  filter:drop-shadow(0 .21cqw #491d05) drop-shadow(0 0 .11cqw #421305);
+  -webkit-text-stroke:.035em #fff6b6;
+}
+.rail-note,.qin-note {
+  display:flex;align-items:center;justify-content:space-around;gap:2cqw;width:100%;height:22%;
+  color:#ffeab9;font:900 2.1cqw/1 var(--face);text-shadow:0 .1em .09em #1d070c;
+  background:linear-gradient(90deg,#2b1327,#791415 44%,#280e21);border-block:.15cqw solid #dda953;
+}
+.scene-left {display:flex;align-items:center;gap:.85cqw;color:#fff8d9;font-size:.87em;}
+.scene-left b {
+  display:grid;place-items:center;min-width:1.31em;aspect-ratio:1;padding:0 .1em;
+  color:#ffec95;border:.15cqw solid #ffd979;border-radius:50%;font:1000 1.46em/1 var(--face);
+  background:linear-gradient(#4f2025,#110810);box-shadow:inset 0 0 .25em #ff9753;
+}
+.scene-left b+b,.spinning .scene-left b:first-child {display:none;}
+.spinning .scene-left b+b {display:grid;}
+/* 车厢横梁与轮毂位于计分牌后方。差最后一格时，边框由电蓝转红。 */
+.machine[data-scene=rail-hold] {
+  --line:#138bff;--glint:#74dcff;--halo:#005cff;--edge:#0c234d;
+  --brass:linear-gradient(118deg,#8d4409,#ffbc50 13%,#ffefbb 32%,#db820e 52%,#ffcc68 68%,#fffab4 79%,#b96013);
+  --bolt:radial-gradient(circle at 41% 28%,#ffffcf 1%,#fddf8f 15%,#8d4001 53%,#281100 67%,#ffdf77 80%,transparent 86%);
+}
+[data-scene=rail-hold]:has(.rail-sign:is([data-remaining="1"],[data-remaining="0"])) {
+  --line:#ff0c24;--glint:#ff6864;--halo:#f1000a;--edge:#760011;
+}
+.rail-car {
+  display:flex;align-items:flex-end;position:absolute;top:19.4cqw;left:4%;width:92%;height:6.55cqw;
+  padding:0 .3cqw .4cqw;gap:.25cqw;isolation:isolate;
+  background:linear-gradient(#34121d,#f08729 56%,#ffb04b 80%,#811504 84%,#34040a 88%,#ff9928 93%);
+}
+.rail-car::before,.rail-car::after {
+  content:"";position:absolute;inset:0 -.55cqw 45%;z-index:1;
+  background:linear-gradient(#ffbe4b 0,#bd6918 35%,#ffce61 40%,#ba6b0f 92%,#612208);
+  box-shadow:0 .23cqw .2cqw #49120099;
+}
+.rail-car::after {
+  inset:.32cqw .9cqw 52%;
+  background:radial-gradient(circle at center,#ffd063 4%,#ad5310 15%,#612305 22%,transparent 23%) center/5.5cqw 100%;
+  box-shadow:none;
+}
+.rail-car i {
+  width:5.7cqw;aspect-ratio:1;position:relative;border-radius:50%;
+  border:.29cqw solid #29080a;box-shadow:inset 0 0 0 .16cqw #d27a10,0 .18cqw .28cqw #260711;
+  background:radial-gradient(circle closest-side,#fff183 6%,#9a4710 13%,#440709 22%,transparent 25%),
+    repeating-conic-gradient(#6c1705 0deg 10deg,#e58322 13deg 17deg,#a92e09 20deg 42deg,#ffcd66 44deg 45deg);
+}
+.rail-car i:nth-child(3) {margin-left:auto;}
+.spinning .rail-car i {animation:rail-wheel 1.28s linear infinite;}
+@keyframes rail-wheel {to {transform:rotate(360deg);}}
+.rail-banner {
+  display:flex;align-items:center;justify-content:center;gap:.42em;position:relative;
+  width:69%;height:4.35cqw;margin-top:1.08cqw;
+  border:.23cqw solid transparent;border-radius:.36cqw;
+  background:linear-gradient(#2d2021,#120c11 43%,#0c0a0f 83%,#321617) padding-box,var(--brass) border-box;
+  box-shadow:0 .4cqw .36cqw #260312a8,inset 0 0 0 .1cqw #975e2d;
+  color:#fff7df;font:900 1.74cqw/1 var(--face);white-space:nowrap;
+  text-shadow:0 .13cqw #5b300e;
+}
+.rail-banner:lang(zh) {font-size:2.38cqw;letter-spacing:.08em;}
+.rail-banner::before,.rail-banner::after {
+  content:"";position:absolute;top:50%;translate:0 -50%;width:.84cqw;aspect-ratio:1;
+  background:var(--bolt);border-radius:50%;box-shadow:0 .1cqw .12cqw #000;
+}
+.rail-banner::before {left:.47cqw;}
+.rail-banner::after {right:.47cqw;}
+.rail-banner i {
+  height:80%;aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(#ffde63 6%,#fd9b12 33%,#fff18a 37%,#e8b024 65%,#c76d00 67%,#ffd969 86%);
+  border:.14cqw solid #ffdf63;box-shadow:0 .15cqw .2cqw #42210c,inset 0 0 .2cqw #fff5bc;
+}
+.rail-banner .symbol,.rail-note .symbol {filter:brightness(1.3) drop-shadow(0 0 .16em #ffdd8077);}
+.rail-banner .symbol {height:100%;}
+.rail-banner strong,.rail-note strong {
+  background:linear-gradient(#fff9da 0 16%,#ffcb65 46%,#fffce5 48%,#ffd862 60%,#d5992a);
+  color:transparent;background-clip:text;text-shadow:none;filter:drop-shadow(0 .15cqw .04cqw #270507);
+}
+.rail-note {
+  height:5.85cqw;font-size:1.98cqw;justify-content:space-between;padding:0 2.7cqw;gap:1cqw;white-space:nowrap;
+  background:linear-gradient(90deg,#3a0c11,#8d1f11 44%,#3f0d16);border-bottom-color:#650301;
+}
+.rail-note strong {display:flex;align-items:center;justify-content:center;flex:1;gap:.48em;letter-spacing:-.02em;}
+.rail-note .scene-left:lang(zh) {font-size:1.12em;}
+.rail-note strong:lang(zh) {font-size:1.41em;letter-spacing:.11em;}
+.rail-note .symbol {height:4.85cqw;}
+.rail-note .scene-left {
+  gap:.75cqw;padding-right:1.18cqw;height:3.7cqw;border:.21cqw solid transparent;
+  background:linear-gradient(#4e2d25,#1f0d17) padding-box,var(--brass) border-box;
+  align-items:center;border-radius:2cqw .26cqw .26cqw 2cqw;
+  color:#fff8eb;box-shadow:0 .21cqw .14cqw #2c0109;
+}
+.rail-note .scene-left b {
+  min-width:4.7cqw;font-size:2.77cqw;margin-left:-.23cqw;border:.34cqw solid transparent;
+  background:radial-gradient(#49170d,#200918) padding-box,var(--brass) border-box;
+}
+[data-scene=rail-hold] .frame {background:linear-gradient(var(--edge),#100a26 24%,#040a68 98%);}
+[data-scene=rail-hold] .frame .reels {
+  aspect-ratio:1.95;border-radius:.12cqw;gap:.42cqw;background:var(--line);
+  box-shadow:0 0 0 .4cqw var(--line),0 0 .85cqw .58cqw var(--halo);
+}
+[data-scene=rail-hold] .frame .reels:has(.held) .reel {
+  background:linear-gradient(90deg,#10081166,transparent 40% 60%,#10081166),
+    linear-gradient(#110e2b,#471133 69%,#8c153a);
+}
+[data-scene=rail-hold]:has(.rail-sign:is([data-remaining="1"],[data-remaining="0"])) .frame .reels .reel {
+  background:linear-gradient(90deg,#100811,#28111a 50%,#100811);
+}
+[data-scene=rail-hold] .frame .cell {
+  box-shadow:inset 0 .19cqw var(--line),inset 0 -.19cqw var(--line),
+    inset 0 0 .11cqw .08cqw var(--glint),inset 0 0 .72cqw -.1cqw var(--halo);
+}
+[data-scene=rail-hold] .held,.machine[data-scene=rail-hold] .held:has(.engine-award) {background:none;}
+[data-scene=rail-hold] .held .symbol.engine-award:not([hidden]) {
+  display:grid;place-items:center;align-content:center;width:auto;height:96%;aspect-ratio:1;
+  border-radius:50%;container-type:inline-size;position:relative;
+  background:linear-gradient(116deg,#fff79038 0 18%,transparent 45%,#fffab648 58%,transparent 71%),
+    linear-gradient(transparent 31%,#8e450bb3 31.4%,#ffe577 32.4%,#ffbf3f 35%,#ffdc65 64%,#fff59a 65%,#8e4308a6 66%,transparent 67%) center / 91% 100% no-repeat,
+    radial-gradient(circle at 50% 50%,#ffcc54 0 46%,#e49422 56%,#f6ac29 59%,#ffd765 62%,#b06412 64%,#ffdd65 65%,#fff3ad 67%,#bd6817 70%);
+  box-shadow:0 .11cqw .26cqw #000,inset 0 0 .35cqw #ffeb83;
+}
+[data-scene=rail-hold] .held .engine-award::before {
+  inset:4% 13% 68%;scale:-1 1;filter:sepia(1) saturate(1.75) contrast(1.55);opacity:.62;mix-blend-mode:multiply;
+}
+[data-scene=rail-hold] .held .engine-award::after {
+  content:"★ ★ ★";position:absolute;top:73%;color:#ad5903;font:900 9.5cqw/1 var(--face);
+  letter-spacing:.06em;text-shadow:0 .09em #fffcb2;
+}
+[data-scene=rail-hold] .held .engine-award b {
+  z-index:1;font:1000 30cqw/1 var(--face);letter-spacing:-.045em;
+  color:#0b0807;-webkit-text-stroke:.078em #fff18c;text-shadow:0 .045em .04em #fffead;
+  font-variant-numeric:tabular-nums;transform:scaleX(.81);
+}
+[data-scene=rail-hold] .held .engine-award small {
+  z-index:1;position:static;background:none;padding:0;border:0;font:1000 17cqw/1.1 var(--face);
+  color:#0eaaf8;text-shadow:0 .08em .03em #12254b;-webkit-text-stroke:.08em #111e56;paint-order:stroke fill;
+}
+[data-scene=rail-hold] .held .engine-award small+b {font-size:16cqw;transform:none;}
+[data-scene=rail-hold] .reel[data-engine-row]:not(.rolling) {overflow:visible;}
+[data-scene=rail-hold] .reel:is([data-engine-row="1"]) .cell:nth-child(1),
+[data-scene=rail-hold] .reel:is([data-engine-row="2"]) .cell:nth-child(2),
+[data-scene=rail-hold] .reel:is([data-engine-row="3"]) .cell:nth-child(3) {
+  & .engine-award:not(.falling) {
+    display:flex;align-items:flex-end;height:110%;width:110%;flex:none;z-index:1;background:radial-gradient(ellipse,#ffbf14aa,transparent 70%);box-shadow:none;
+    &::before {
+      inset:-17% auto auto 50%;translate:-50% 0;scale:1;aspect-ratio:1;height:110%;
+      opacity:1;mix-blend-mode:normal;filter:brightness(1.13) drop-shadow(0 0 .7cqw #ffc052b3);
+      background:var(--mine-tiles) 87.56% 87.06%/278.667% 278.667% no-repeat;
+    }
+    &::after {
+      content:"";top:17%;left:70%;translate:-50% -50%;width:46%;aspect-ratio:1;
+      background:radial-gradient(closest-side,#fff 0 8%,#ffffcc 11%,#ffdb66a1 30%,#ffc40000);
+      animation:headlamp 3.2s ease-out infinite;
+    }
+    & b {position:relative;bottom:6%;transform:none;color:#fffcde;text-shadow:0 .06em .06em #260900;-webkit-text-stroke:.18em #662604;font-size:14cqw;}
+  }
+}
+
+@keyframes headlamp {
+  0%,12%,26%,100% {opacity:.25;transform:scale(.56);}
+  5%,18% {opacity:1;transform:scale(1.32);}
+}
+[data-scene$="-hold"]:has(.tries.renewed) .scene-left b:first-child {animation:renew .83s ease-in-out;}
+/* 秦皇的收集盘。大金币显示已占格数，柜台继续显示实际奖池值。 */
+[data-scene=qin-hold] .marquee {
+  background:radial-gradient(circle at 50% 42%,#9e2a00 23%,#381116 41%,#14081b 65%,#061031) !important;
+}
+[data-scene=qin-hold] .marquee::before,[data-scene=qin-hold] .marquee::after {display:none;}
+[data-scene=qin-hold] .scene-plate {
+  background:radial-gradient(ellipse at 50% 35%,#ffb400aa,#af2e0040 37%,transparent 69%);
+}
+[data-scene=qin-hold] .marquee .meters {
+  inset:6% 2% 18%;grid-template-columns:26% 26%;align-content:space-between;
+  grid-template-rows:20% 20%;
+}
+[data-scene=qin-hold] .meters .meter[data-tier] {font-size:4.22cqw;gap:1.1cqw;background:linear-gradient(#220320f0,#04052ff0) padding-box,var(--nickel) border-box;}
+.sun-dragons {
+  position:absolute;inset:0 -3% 13%;display:flex;align-items:center;justify-content:space-between;
+}
+.sun-dragons .symbol {
+  height:43%;filter:brightness(1.1) saturate(1.4) drop-shadow(0 0 .38cqw #ffeb62) drop-shadow(0 0 1.3cqw #ff4500);
+  animation:guardian 4s ease-in-out infinite alternate;
+}
+.sun-dragons .symbol:first-child {scale:-1 1;}
+@keyframes guardian {to {transform:translateY(-4%) rotate(4deg);}}
+.sun-medallion {
+  height:53cqw;margin-top:13.3cqw;padding-bottom:3cqw;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  border-radius:50%;position:relative;container-type:inline-size;
+  color:#431001;font-family:Georgia,"Songti SC",serif;font-weight:1000;
+  text-shadow:0 .05em .05em #fff8ad;
+  background:radial-gradient(circle at 35% 30%,#fff9ad,#ffcd49 38%,#f8ac22 57%,#ffe180 64%,#ffd012 69%,#db5911);
+  box-shadow:inset 0 0 .7cqw #ffffb6,0 0 .2cqw .18cqw #fffbcb,0 0 .4cqw .54cqw #fd7612,0 0 1.5cqw 1.2cqw #ed2100;
+}
+.sun-medallion::before,[data-scene=qin-hold] .frame .held .cash::before {
+  content:"";position:absolute;inset:-7%;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 20deg,#fff29d 0deg,#ff7006 12deg,#ffc40038 16deg,#fc3f00 20deg,#fff69e 31deg);
+  mask-image:radial-gradient(circle,transparent 60%,black 63% 65%,transparent 71%);
+  animation:imperial-fire 9s linear infinite;
+}
+[data-scene=qin-hold] .frame .held .cash::before {
+  background:repeating-conic-gradient(from 15deg,#ff9c1b 0deg,#ff3c00 7deg,#ffe074 13deg,#ffb500 21deg,#ff791a 26deg);
+  inset:-10%;mask-image:radial-gradient(circle,transparent 54%,black 59% 65%,transparent 70%);
+}
+@keyframes imperial-fire {to {transform:rotate(360deg);}}
+.sun-medallion b {font:1000 40cqw/1.03 Georgia,serif;letter-spacing:-.04em;}
+.sun-medallion span {font-size:11cqw;letter-spacing:.035em;}
+.sun-medallion strong {font-size:8.5cqw;line-height:1.5;color:#a81308;}
+.qin-note {background:linear-gradient(90deg,#271318,#43120d 44%,#200914);height:12%;font-size:3.5cqw;}
+.qin-note strong b {font-size:1.35em;letter-spacing:-.015em;color:#fff68f;}
+[data-scene=qin-hold] .frame {background:linear-gradient(#f7a400,#dd5215 21%,#64020d 84%,#ffbc44);}
+[data-scene=qin-hold] .frame .reels {border-radius:.17cqw;gap:.32cqw;}
+[data-scene=qin-hold] .frame .reels .reel {background:radial-gradient(ellipse,#5e140a,#1a0411 86%);}
+[data-scene=qin-hold] .frame .cell {box-shadow:inset 0 .15cqw #ffc972,inset 0 -.14cqw #94440b;}
+[data-scene^=qin] .frame .cell .symbol.cash {
+  background:linear-gradient(135deg,#fff39100 20%,#ffffb95c 39%,#ffca3700 47%),
+    radial-gradient(circle,#fff398 2%,#ffc019 45%,#fe9918 52%,#fffb76 58%,#f75c00 62%,#b5280b 64%,#ffed74 68%,#ff8a00 70%);
+  box-shadow:inset 0 0 .42cqw #ffec8d,0 0 .22cqw .19cqw #f16c00,0 0 .78cqw .33cqw #e82c04;
+  height:86%;width:auto;max-width:88%;aspect-ratio:1;align-content:center;
+}
+[data-scene^=qin] .frame .cash b {
+  color:#421002;text-shadow:0 .05em #fff7ba;line-height:1.05;
+  font-family:Georgia,"Times New Roman",serif;-webkit-text-stroke:.03em #441105;
+}
+[data-scene^=qin] .frame .cash small {
+  font:1000 17cqw/1 var(--face);color:#12934e;
+  -webkit-text-stroke:.095em #3f1502;paint-order:stroke fill;text-shadow:0 .08em #ffe988;
+}
+[data-scene^=qin] .frame .cash:has(small) b {font-size:17cqw;}
+[data-scene^=qin] .frame .cash:is([data-digits="6"],[data-digits="7"]) b {font-size:15cqw;}
+[data-scene^=qin] .frame .cash[data-digits="8"] b {font-size:12.6cqw;}
+/* 只在实际中得特奖后出现，仍可直接按旋转提前进入下一局。 */
+.scene-win {
+  position:absolute;z-index:7;inset:0;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse,#ffffee,#fff3b5a8 52%,#d86e001a 90%);
+  pointer-events:none;animation:imperial-wash 4.7s ease-in-out both;
+}
+.scene-win div {
+  text-align:center;padding:1.8cqw 3.6cqw;border:.56cqw solid transparent;border-radius:1.6cqw;
+  color:#fff4bf;background:linear-gradient(135deg,#28101d,#060814 62%,#2f1018) padding-box,var(--nickel) border-box;
+  font:1000 4.25cqw/1.15 var(--face);
+  box-shadow:0 .5cqw 1cqw #7206008c,inset 0 0 0 .14cqw #ffdc8c,inset 0 0 3cqw #ffc85135;
+  animation:imperial-won .63s cubic-bezier(.2,1.6,.45,1);
+}
+.scene-win b {
+  display:block;color:transparent;background:var(--gilt);background-clip:text;
+  font-size:1.6em;filter:drop-shadow(0 .26cqw #823100) drop-shadow(0 .1cqw .52cqw #ffb30056);
+}
+.frame:has(.scene-win) .prize {display:none;}
+body:has(.scene-win) > .sparks {
+  mask-image:radial-gradient(var(--award-window),transparent 60%,#000 95%);
+}
+@keyframes imperial-wash {0% {opacity:0;} 6%,88% {opacity:1;} 100% {opacity:0;}}
+@keyframes imperial-won {from {transform:scale(.18);} to {transform:none;}}
+@media (max-aspect-ratio:11/10) {
+  .machine[data-scene=rail-hold] {width:min(98vw,89svh);}
+}
+@media(max-width:700px) and (orientation:portrait) {
+  .machine[data-scene=rail-hold] {width:min(100vw,69svh);}
+  [data-scene=rail-hold] .frame .held .engine-award small+b {font-size:13cqw;}
+  .scene-win div {font-size:5.55cqw;}
+}
+/* 秦皇的上屏绘画始终完整显示在奖池下方。 */
+[data-game="3"] .ambient {filter:blur(1.8vw) brightness(.24);}
+.machine[data-scene^=qin] {width:min(99vw,49.9svh);}
+[data-scene^=qin] .marquee {height:91.2cqw;}
+[data-scene=qin] .marquee {
+  background:var(--emperor-stage) center bottom/100% auto no-repeat,linear-gradient(#883211,#ff9a05 30cqw,#ff9f02 41cqw)!important;
+}
+[data-scene=qin] .marquee::before,[data-scene=qin] .marquee::after {display:none;}
+.palace-guards {display:none;}
+[data-scene^=qin] .frame {padding:1cqw;}
+[data-scene^=qin] .frame .reels {aspect-ratio:1.74;}
+[data-scene^=qin] .frame .cell .symbol:not(.cash) {width:auto;height:93%;max-width:94%;}
+[data-scene^=qin] .frame .cell .symbol.cash {height:91%;width:auto;}
+@media (orientation:portrait) {
+  [data-scene^=qin] .strip {min-height:8cqw;font-size:2.85cqw;}
+  [data-scene^=qin] #status .symbol {display:none;}
+  [data-scene^=qin] .deck {padding:.66cqw 0;gap:.7cqw;}
+  [data-scene^=qin] .deck>:is(div,.balance-key) {height:10cqw;flex-direction:column;justify-content:center;gap:0;}
+  [data-scene^=qin] .deck small {font-size:2.7cqw;}
+  [data-scene^=qin] .deck strong {font-size:5.24cqw;}
+  [data-scene^=qin] .balance-key svg {width:1.2em;height:1.2em;padding:.09em;}
+  [data-scene^=qin] .balance-key #balance.compact {font-size:4.6cqw;}
+  [data-scene^=qin] .console {padding:2.3cqw 2cqw;display:grid;grid-template-columns:1fr 24cqw;gap:2cqw 1.8cqw;}
+  [data-scene^=qin] .tools,[data-scene^=qin] .bets {width:100%;justify-content:space-between;gap:0;}
+  [data-scene^=qin] .tools {grid-column:1;grid-row:2;}
+  [data-scene^=qin] .stake-bank {grid-column:1;grid-row:1;gap:1.1cqw;}
+  [data-scene^=qin] .stake-bank .key {width:9.25cqw;height:11.4cqw;font-size:4cqw;border-radius:1.55cqw;}
+  [data-scene^=qin] .stake-bank .times {flex:none;font-size:4.7cqw;}
+  [data-scene^=qin] .key.utility {width:13cqw;height:11.4cqw;font-size:2.2cqw;border-radius:1.55cqw;}
+  [data-scene^=qin] .utility svg {width:5.4cqw;height:5.4cqw;}
+  [data-scene^=qin] .spin {grid-column:2;grid-row:1/3;width:100%;height:24cqw;border-radius:50%;padding:1cqw;}
+  [data-scene^=qin] .spin span {font-size:6.2cqw;border-radius:50%;}
+  [data-scene^=qin] .spin span:not(:lang(zh)) {font-size:4.8cqw;}
+  [data-scene^=qin] .scene-win div {font-size:5.55cqw;}
+}
+/* 小屏横放时保留竖向机身，将按键在机身下方横向展开。 */
+@media (max-height:540px) and (orientation:landscape) {
+  .machine[data-scene=rail-hold] {width:84svh;}
+  [data-scene] .console {
+    width:min(98vw,166svh);margin-inline:calc(50% - min(49vw,83svh));height:18svh;
+    display:flex;padding:0;gap:2.3svh;container-type:inline-size;
+  }
+  [data-scene] .console .tools,[data-scene] .console .bets {width:auto;gap:.8cqw;}
+  [data-scene] .console .stake-bank {gap:.95cqw;}
+  [data-scene] .console .key.utility {width:6.65cqw;height:11.6svh;font-size:1.11cqw;border-radius:.95cqw;}
+  [data-scene] .console .utility svg {height:2.95cqw;width:2.95cqw;}
+  [data-scene] .console .stake-bank .key {width:5.45cqw;height:11.6svh;font-size:2.48cqw;border-radius:.95cqw;}
+  [data-scene] .console .spin {width:13.8cqw;height:13.7svh;border-radius:2.8cqw;padding:.55cqw;}
+  [data-scene] .console .spin span {font-size:2.8cqw;border-radius:2.3cqw;}
+}
+
+/* 宽屏保持上下机身。压紧奖池区，整幅秦皇按原比例取景，两侧用金龙护屏。 */
+@media (orientation:landscape) {
+  .machine[data-scene^=qin] {width:min(98vw,81.6svh);}
+  [data-scene^=qin] .marquee {height:51.4cqw;}
+  [data-scene=qin] .marquee {
+    background:linear-gradient(#35130a,#a34e11 30%,#390703 37%,#580811)!important;
+  }
+  [data-scene=qin] .marquee::before {
+    content:"";display:block;position:absolute;inset:auto 0 0;height:34.4cqw;z-index:-1;
+    background:var(--emperor-stage) center bottom / auto 100% no-repeat;
+  }
+  .palace-guards {
+    display:flex;position:absolute;inset:auto 0 0;height:34.4cqw;justify-content:space-between;pointer-events:none;
+    border-block:.27cqw solid #e99f33;
+  }
+  .palace-guards::before,.palace-guards::after {
+    content:"";width:17.35%;height:100%;border-inline:.48cqw solid transparent;
+    background:linear-gradient(90deg,#24070aff,transparent 26% 74%,#280603d6) padding-box,
+      repeating-linear-gradient(45deg,#ef92242b 0 .12cqw,transparent .12cqw 2.12cqw) padding-box,
+      repeating-linear-gradient(-45deg,#ef92242b 0 .12cqw,transparent .12cqw 2.12cqw) padding-box,
+      linear-gradient(#390208,#a0140c 46%,#510108) padding-box,var(--nickel) border-box;
+    box-shadow:0 0 .85cqw #1e0004,inset 0 0 1.4cqw #320308;
+  }
+  .palace-guards .symbol {
+    position:absolute;height:54%;top:23%;left:0;
+    filter:drop-shadow(0 .4cqw .32cqw #2a0702) drop-shadow(0 0 1cqw #ffa72266);
+  }
+  .palace-guards .symbol:first-child {scale:-1 1;}
+  .palace-guards .symbol:last-child {left:auto;right:0;}
+  [data-scene=qin] .marquee .meters {
+    inset:.85cqw 2.3cqw auto;height:15.6cqw;gap:.62cqw 1.2cqw;
+    grid-template-rows:1fr 1fr;
+  }
+  [data-scene=qin] .meters .meter:nth-child(n) {grid-column:auto;font-size:4.88cqw;}
+  [data-scene=qin] .meters .meter:nth-child(n) small {
+    left:-.25cqw;right:auto;width:30%;font-size:2.35cqw;
+    background:radial-gradient(ellipse closest-side,#fff3aa,#ffc344 70%,#d56a05 87%,#fff08a 92%,transparent 100%);
+  }
+  [data-scene=qin] .meters .meter:nth-child(even) small {left:auto;right:-.25cqw;}
+  [data-scene=qin] .meters .meter:nth-child(n)::before,
+  [data-scene=qin] .meters .meter:nth-child(n)::after,
+  [data-scene=qin] .meters .meter small::before {display:none;}
+  [data-scene=qin] .meters .meter small:lang(en)::after {font-size:1.37cqw;}
+  [data-scene=qin] .meters .meter:nth-child(odd) b {margin:0 0 0 28%;}
+  [data-scene=qin] .meters .meter:nth-child(even) b {margin:0 28% 0 0;}
+  [data-scene=qin] .sign {width:40%;left:30%;}
+  [data-scene=qin] .marquee:has(.imperial-free) .sign {bottom:10%;width:31%;left:34.5%;}
+  .imperial-free {bottom:0;left:25%;width:50%;padding:.58cqw;font-size:3cqw;}
+  [data-scene^=qin] .frame .reels {aspect-ratio:2.37;}
+  [data-scene^=qin] .strip {min-height:5cqw;font-size:2cqw;}
+  [data-scene^=qin] .deck>:is(div,.balance-key) {height:7.4cqw;}
+  [data-scene^=qin] .deck small {font-size:1.9cqw;}
+  [data-scene^=qin] .deck strong {font-size:4.1cqw;}
+  [data-scene=qin-hold] .marquee .meters {
+    inset:4% 2% 19%;grid-template-columns:28% 28%;grid-template-rows:30% 30%;
+  }
+  [data-scene=qin-hold] .sun-medallion {height:38cqw;margin-top:2.6cqw;}
+  [data-scene=qin-hold] .qin-note {height:15%;font-size:2.65cqw;}
+  [data-scene=qin-hold] .sun-dragons {inset:0 0 15%;}
+  [data-scene=qin-hold] .sun-dragons .symbol {height:37%;}
+  [data-scene=qin-hold] .sun-dragons {inset-inline:7%;}
+}
+@media (orientation:landscape) and (min-height:541px) {
+  [data-scene^=qin] .console .key {height:7.1cqw;}
+  [data-scene^=qin] .console .utility svg {width:2.9cqw;height:2.9cqw;}
+  [data-scene^=qin] .console .key.utility {font-size:1.3cqw;}
+  [data-scene^=qin] .spin {height:9cqw;}
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .machine[data-scene^=qin] {width:min(98vw,73.6svh);}
+  [data-scene^=qin] .strip {font-size:2.55cqw;}
+  [data-scene^=qin] .deck small {font-size:2.6cqw;}
+  [data-scene^=qin] .deck strong {font-size:4.8cqw;}
+}
+
+/* 列车特奖在积分入账后显示，金额取本轮实际特奖。 */
+[data-scene=rail-hold] .scene-win div {
+  padding:1.5cqw 4.3cqw;background:linear-gradient(125deg,#210f15,#090818 78%) padding-box,var(--brass) border-box;
+  font-size:5.68cqw;line-height:1.02;
+}
+[data-scene=rail-hold] .scene-win strong,[data-scene=rail-hold] .scene-win em {
+  display:block;font:inherit;color:transparent;background:var(--gilt);background-clip:text;
+  -webkit-text-stroke:.03em #fff5bd;filter:drop-shadow(0 .23cqw #673706);
+}
+[data-scene=rail-hold] .scene-win em {font-size:1.48em;letter-spacing:.04em;}
+[data-scene=rail-hold] .scene-win b {font-size:.95em;margin-top:.2em;}
+body:has([data-scene=rail-hold] .scene-win) > .sparks {
+  mask-image:radial-gradient(var(--award-window),transparent 60%,#000 95%),
+    radial-gradient(var(--award-score),transparent 48%,#000 88%);
+  mask-composite:intersect;
+}

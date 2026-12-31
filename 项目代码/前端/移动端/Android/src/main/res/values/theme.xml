@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Slot Collection</string>
+    <color name="cabinet">#181525</color>
+    <style name="Theme.JobsSlots" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/cabinet</item>
+        <item name="android:statusBarColor">@color/cabinet</item>
+        <item name="android:navigationBarColor">@color/cabinet</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

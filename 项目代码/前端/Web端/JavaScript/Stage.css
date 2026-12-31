@@ -1,0 +1,67 @@
+.miner,.engine-light {
+  position:absolute;top:var(--art-y);left:0;z-index:-1;pointer-events:none;
+  width:calc(var(--art-width) * 600 / 2172);height:auto;transform:translateY(calc(-1 * var(--art-y)));
+}
+.sunset {
+  position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background-image:inherit;background-size:calc(var(--art-width) + 11cqw) auto;background-position:center 24%;background-repeat:no-repeat;
+  mask-image:linear-gradient(90deg,transparent 29.5%,#000 34% 65%,transparent 70%);
+}
+.engine-light {left:auto;right:0;top:var(--right-y);transform:translateY(calc(-1 * var(--right-y)));aspect-ratio:600/724;}
+.engine-light::before {
+  content:"";position:absolute;width:44%;aspect-ratio:1;left:-2%;top:21.5%;
+  background:radial-gradient(#ffffe8,#ffea60a6 16%,#ff93003d 40%,transparent 70%);
+  animation:headlight 3.1s ease-in-out infinite alternate;
+}
+.engine-light i {
+  position:absolute;left:38%;top:67%;width:46%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(#ffdebabb,transparent 69%);opacity:0;animation:steam 3.6s ease-out infinite;
+}
+.engine-light i:nth-child(2) {animation-delay:-1.2s;left:50%;}
+.engine-light i:nth-child(3) {animation-delay:-2.4s;left:57%;}
+.breath {animation:breath 4.2s ease-in-out infinite;}
+.nod {transform-origin:280px 446px;}
+.lift,.lantern,.swing {transform-origin:110px 117px;}
+.lift {filter:drop-shadow(5px 9px 6px #21040085);}
+.lantern {animation:lantern 2.75s cubic-bezier(.46,0,.54,1) infinite alternate;}
+.eyelid {opacity:0;animation:blink 5.6s linear -1.5s infinite;}
+.flame,.tongue {transform-origin:118px 354px;animation:burn .76s ease-in-out infinite alternate;}
+.tongue {animation-duration:.37s;}
+.reflection {opacity:.1;animation:reflect 2.75s ease-in-out infinite alternate;}
+@keyframes blink {0%,38%,41.7%,87%,90%,100% {opacity:0}39%,40.5%,88%,89% {opacity:1}}
+@keyframes breath {0%,100% {transform:none}45% {transform:translate(1px,-6px)}}
+@keyframes lantern {from {transform:rotate(2deg)} to {transform:rotate(-5deg)}}
+@keyframes burn {0% {opacity:.18;transform:rotate(-6deg)} 37% {opacity:.8} 68% {opacity:.52;transform:rotate(7deg)}100% {opacity:.97;transform:scaleY(1.16)}}
+@keyframes reflect {from {opacity:.04} to {opacity:.24}}
+@keyframes headlight {from {opacity:.23} to {opacity:1;transform:scale(1.35)}}
+@keyframes steam {0% {transform:scale(.3)}35% {opacity:.75}100% {transform:translate(-120%,-95%) scale(1.45);opacity:0}}
+.air {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;}
+.air i {position:absolute;top:100%;width:.38cqw;aspect-ratio:1;border-radius:50%;background:#ffdc6d;box-shadow:0 0 .4cqw #ff9000;opacity:0;animation:float-up var(--time) var(--delay) linear infinite;}
+.glitter i {clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);width:1cqw;}
+.petal i,.leaf i {width:1cqw;aspect-ratio:1.7;background:#ffbcd9;border-radius:90% 5%;box-shadow:none;animation-direction:reverse;}
+.leaf i {background:#d7f172;aspect-ratio:2.6;}
+.ember i {background:#f94;}
+.streak i {width:.16cqw;aspect-ratio:1/18;border-radius:0;background:linear-gradient(transparent,#9dfaff);box-shadow:0 0 .5cqw #00d8ff;animation-duration:2.2s;}
+.dust i {width:.22cqw;}
+@keyframes float-up {
+  0% {transform:translateY(0)}
+  18%,82% {opacity:.85}
+  48% {transform:translate(var(--drift),-14cqw) rotate(180deg) rotateX(66deg)}
+  100% {transform:translate(0,-56cqw) rotate(375deg) rotateX(160deg)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .engine-light,.air {display:none;}
+}
+
+.miner-icon {position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#642b05;box-shadow:0 0 0 .22cqw #ffcd60,0 .2cqw 0 .23cqw #a35300;}
+.miner-icon svg {width:100%;height:100%;overflow:hidden;}
+.miner-icon .raise {transform:translateY(36px);}
+.mouth {opacity:0;}
+.paying .hot .miner-icon svg {animation:cheer .5s ease-in-out 3;}
+.paying .hot .miner-icon .raise {animation:raise .74s ease-in-out 3;}
+.paying .hot .miner-icon .mouth,.laughing .miner .mouth {animation:open-mouth .415s ease-in-out 5;}
+.paying .hot .miner-icon .jaw,.laughing .miner .jaw {animation:laugh .415s ease-in-out 5;}
+@keyframes cheer {50% {transform:rotate(-7deg) scale(1.09)}}
+@keyframes raise {0%,100% {transform:translateY(72px)}50% {transform:translateY(-28px)}}
+@keyframes open-mouth {12%,70% {opacity:1}}
+@keyframes laugh {32% {transform:translateY(19px)}}

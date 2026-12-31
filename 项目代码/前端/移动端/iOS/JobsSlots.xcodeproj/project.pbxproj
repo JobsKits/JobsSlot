@@ -1,0 +1,598 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04B11AAD5458270145EF23CD /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6FFA2859FC4035391F549B /* SceneDelegate.swift */; };
+		0A5590DD4CD787689E430567 /* JobsWebKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294E8E4FE337CCA1E4564561 /* JobsWebKit.swift */; };
+		0F9DB327E98B82F2A76E93C2 /* CabinetVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0521995002EA88EC78098C /* CabinetVC.swift */; };
+		2198E5D884ABFBCC07A0446D /* Game.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = A646490EBEAA1A5DB537EA25 /* Game.js */; };
+		2475BCD85339932BFBBF7850 /* Stage.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 3C3DFA78D8C77A67164FB16F /* Stage.js */; };
+		3420FDFCE4EB4C5DCF8CF233 /* Features.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 5E03965BFE00929BEFBD08BE /* Features.js */; };
+		3CDFA985FA7A47BAA3831601 /* Lobby.css in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 5D81D294468FBF6FD6985460 /* Lobby.css */; };
+		3F0E63CFB05308B142822849 /* Discs.css in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 6568F43832B84C776DC864CC /* Discs.css */; };
+		4A9AB0FE2A4EC36A5A280FBA /* index.html in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 2BC499363A40042DFB5C2E8E /* index.html */; };
+		4B6BFD7D440F663D1A479036 /* Bonus.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 93058591116CFC7C68A645AD /* Bonus.js */; };
+		4D15F2DBFB92B8C2D6BBB88E /* Engine.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = DCCB4B62B90AB99E367FB6DB /* Engine.js */; };
+		71EFF2C99517CC1DDC86C837 /* Assets in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = F7A2CFDC204C5CE850D3A3D6 /* Assets */; };
+		7CE7B167D6E521777C74265E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9B86308EA168AD89A091A7DE /* Assets.xcassets */; };
+		87C63AC1084224816B0E8822 /* JobsSlotsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECA8EE014CF8C1154EA456B /* JobsSlotsUITests.swift */; };
+		89B6488C870D57446F9A8996 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFADD58C200A18011051A1DA /* AppDelegate.swift */; };
+		9930B6B1F04DAF5AA639A757 /* Features.css in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 6D8C36826C6EEBBF13636CA6 /* Features.css */; };
+		A72FFA0A84A69E4DF418FB72 /* Moon.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 1D044F1225F800BA80FFFC6A /* Moon.js */; };
+		B359E2C5DCC51B61504E5498 /* Bonus.css in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 6432573EA8B680045CDC4734 /* Bonus.css */; };
+		B4986F32A67FAF3EAE5BCA25 /* CabinetScenes.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 2514A638FA15B84B90933EA6 /* CabinetScenes.js */; };
+		B9613DCC3FCA3678C4271FA0 /* Cabinet.css in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 20CAFE3FB45C7BC5DDF62328 /* Cabinet.css */; };
+		BB123EAAA2C3DF22D426AD60 /* Stage.css in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 357964564F2A84E7FC3E6B04 /* Stage.css */; };
+		CB4572C836238DDF7280EA21 /* NSObject+Make.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B534CE36E5D2C21B3AC94A /* NSObject+Make.swift */; };
+		CDA106575FD9797E53FED094 /* Effects.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 9CDD6BBEE137436254E5E67D /* Effects.js */; };
+		D2C27FBD75C037CCACD2E882 /* CabinetScenes.css in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 2FE1FE26EC7EDF972248F56C /* CabinetScenes.css */; };
+		D4F1D029C25E50886BA25B3F /* Artwork.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 6B1B159C1071CAE601A7AC9F /* Artwork.js */; };
+		DC64229966A73B57BCDCE919 /* BaseVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 241E0EE7F052B334621CF0BB /* BaseVC.swift */; };
+		E7173A66606E7B2E257E3C76 /* Lobby.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = F61495E8087FA87BDE6899C5 /* Lobby.js */; };
+		E83F7862E2245AF1FF7EC9AD /* Discs.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 81F48CFD73E7FD5FFDB30803 /* Discs.js */; };
+		F6AEDD636095C3AA17CB0E21 /* ExtraView.js in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 8560C1FC724A9B5ACDDB5C20 /* ExtraView.js */; };
+		FFBD36228433E1D78B7F935F /* Moon.css in 复制离线游戏 */ = {isa = PBXBuildFile; fileRef = 72EF1F8BAFC4773F90AB1A32 /* Moon.css */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		040BFDE7D55590110EBD69BF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2683259418B0FE26759F4792 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1D2A088E23A15676DB42BE5D;
+			remoteInfo = JobsSlots;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3D48A8842A8D87617C048F17 /* 复制离线游戏 */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Game;
+			dstSubfolderSpec = 7;
+			files = (
+				4A9AB0FE2A4EC36A5A280FBA /* index.html in 复制离线游戏 */,
+				D4F1D029C25E50886BA25B3F /* Artwork.js in 复制离线游戏 */,
+				B359E2C5DCC51B61504E5498 /* Bonus.css in 复制离线游戏 */,
+				4B6BFD7D440F663D1A479036 /* Bonus.js in 复制离线游戏 */,
+				B9613DCC3FCA3678C4271FA0 /* Cabinet.css in 复制离线游戏 */,
+				D2C27FBD75C037CCACD2E882 /* CabinetScenes.css in 复制离线游戏 */,
+				B4986F32A67FAF3EAE5BCA25 /* CabinetScenes.js in 复制离线游戏 */,
+				3F0E63CFB05308B142822849 /* Discs.css in 复制离线游戏 */,
+				E83F7862E2245AF1FF7EC9AD /* Discs.js in 复制离线游戏 */,
+				CDA106575FD9797E53FED094 /* Effects.js in 复制离线游戏 */,
+				4D15F2DBFB92B8C2D6BBB88E /* Engine.js in 复制离线游戏 */,
+				F6AEDD636095C3AA17CB0E21 /* ExtraView.js in 复制离线游戏 */,
+				9930B6B1F04DAF5AA639A757 /* Features.css in 复制离线游戏 */,
+				3420FDFCE4EB4C5DCF8CF233 /* Features.js in 复制离线游戏 */,
+				2198E5D884ABFBCC07A0446D /* Game.js in 复制离线游戏 */,
+				3CDFA985FA7A47BAA3831601 /* Lobby.css in 复制离线游戏 */,
+				E7173A66606E7B2E257E3C76 /* Lobby.js in 复制离线游戏 */,
+				FFBD36228433E1D78B7F935F /* Moon.css in 复制离线游戏 */,
+				A72FFA0A84A69E4DF418FB72 /* Moon.js in 复制离线游戏 */,
+				BB123EAAA2C3DF22D426AD60 /* Stage.css in 复制离线游戏 */,
+				2475BCD85339932BFBBF7850 /* Stage.js in 复制离线游戏 */,
+				71EFF2C99517CC1DDC86C837 /* Assets in 复制离线游戏 */,
+			);
+			name = "复制离线游戏";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1D044F1225F800BA80FFFC6A /* Moon.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Moon.js; sourceTree = "<group>"; };
+		20CAFE3FB45C7BC5DDF62328 /* Cabinet.css */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.css; path = Cabinet.css; sourceTree = "<group>"; };
+		241E0EE7F052B334621CF0BB /* BaseVC.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BaseVC.swift; sourceTree = "<group>"; };
+		2514A638FA15B84B90933EA6 /* CabinetScenes.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = CabinetScenes.js; sourceTree = "<group>"; };
+		294E8E4FE337CCA1E4564561 /* JobsWebKit.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobsWebKit.swift; sourceTree = "<group>"; };
+		2BC499363A40042DFB5C2E8E /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		2FE1FE26EC7EDF972248F56C /* CabinetScenes.css */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.css; path = CabinetScenes.css; sourceTree = "<group>"; };
+		357964564F2A84E7FC3E6B04 /* Stage.css */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.css; path = Stage.css; sourceTree = "<group>"; };
+		39754E22D8D28009A8F1DE28 /* JobsSlots.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobsSlots.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3C3DFA78D8C77A67164FB16F /* Stage.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Stage.js; sourceTree = "<group>"; };
+		4ECA8EE014CF8C1154EA456B /* JobsSlotsUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobsSlotsUITests.swift; sourceTree = "<group>"; };
+		5D81D294468FBF6FD6985460 /* Lobby.css */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.css; path = Lobby.css; sourceTree = "<group>"; };
+		5E03965BFE00929BEFBD08BE /* Features.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Features.js; sourceTree = "<group>"; };
+		6432573EA8B680045CDC4734 /* Bonus.css */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.css; path = Bonus.css; sourceTree = "<group>"; };
+		6568F43832B84C776DC864CC /* Discs.css */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.css; path = Discs.css; sourceTree = "<group>"; };
+		6B1B159C1071CAE601A7AC9F /* Artwork.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Artwork.js; sourceTree = "<group>"; };
+		6D8C36826C6EEBBF13636CA6 /* Features.css */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.css; path = Features.css; sourceTree = "<group>"; };
+		6EC7AB91DC965AD7E463B6E6 /* JobsSlotsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JobsSlotsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		72EF1F8BAFC4773F90AB1A32 /* Moon.css */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.css; path = Moon.css; sourceTree = "<group>"; };
+		81F48CFD73E7FD5FFDB30803 /* Discs.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Discs.js; sourceTree = "<group>"; };
+		8560C1FC724A9B5ACDDB5C20 /* ExtraView.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = ExtraView.js; sourceTree = "<group>"; };
+		8F0521995002EA88EC78098C /* CabinetVC.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CabinetVC.swift; sourceTree = "<group>"; };
+		93058591116CFC7C68A645AD /* Bonus.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Bonus.js; sourceTree = "<group>"; };
+		9B86308EA168AD89A091A7DE /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9CDD6BBEE137436254E5E67D /* Effects.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Effects.js; sourceTree = "<group>"; };
+		A646490EBEAA1A5DB537EA25 /* Game.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Game.js; sourceTree = "<group>"; };
+		A8B534CE36E5D2C21B3AC94A /* NSObject+Make.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSObject+Make.swift"; sourceTree = "<group>"; };
+		AB6FFA2859FC4035391F549B /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		AC9B8CD61085075125CCDBF1 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AFADD58C200A18011051A1DA /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		DCCB4B62B90AB99E367FB6DB /* Engine.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Engine.js; sourceTree = "<group>"; };
+		F61495E8087FA87BDE6899C5 /* Lobby.js */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.javascript; path = Lobby.js; sourceTree = "<group>"; };
+		F7A2CFDC204C5CE850D3A3D6 /* Assets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = Assets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BB15231667E86D1ABB2E2305 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E5CB830AAB0C3B1EF8F372D8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		086EDBD8ABBBB859F6143E8C /* JobsModules */ = {
+			isa = PBXGroup;
+			children = (
+				241E0EE7F052B334621CF0BB /* BaseVC.swift */,
+				294E8E4FE337CCA1E4564561 /* JobsWebKit.swift */,
+				A8B534CE36E5D2C21B3AC94A /* NSObject+Make.swift */,
+			);
+			name = JobsModules;
+			path = JobsModules;
+			sourceTree = "<group>";
+		};
+		37E51F873D2C9204FA511929 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		5F79B0E118AD92636D15DC03 /* JobsSlotsUITests */ = {
+			isa = PBXGroup;
+			children = (
+				4ECA8EE014CF8C1154EA456B /* JobsSlotsUITests.swift */,
+			);
+			name = JobsSlotsUITests;
+			path = "../../../../.测试/前端/移动端/iOS";
+			sourceTree = "<group>";
+		};
+		8D540D0C3E2AEE4ED4E5C4C6 /* 离线游戏 */ = {
+			isa = PBXGroup;
+			children = (
+				2BC499363A40042DFB5C2E8E /* index.html */,
+				6B1B159C1071CAE601A7AC9F /* Artwork.js */,
+				6432573EA8B680045CDC4734 /* Bonus.css */,
+				93058591116CFC7C68A645AD /* Bonus.js */,
+				20CAFE3FB45C7BC5DDF62328 /* Cabinet.css */,
+				2FE1FE26EC7EDF972248F56C /* CabinetScenes.css */,
+				2514A638FA15B84B90933EA6 /* CabinetScenes.js */,
+				6568F43832B84C776DC864CC /* Discs.css */,
+				81F48CFD73E7FD5FFDB30803 /* Discs.js */,
+				9CDD6BBEE137436254E5E67D /* Effects.js */,
+				DCCB4B62B90AB99E367FB6DB /* Engine.js */,
+				8560C1FC724A9B5ACDDB5C20 /* ExtraView.js */,
+				6D8C36826C6EEBBF13636CA6 /* Features.css */,
+				5E03965BFE00929BEFBD08BE /* Features.js */,
+				A646490EBEAA1A5DB537EA25 /* Game.js */,
+				5D81D294468FBF6FD6985460 /* Lobby.css */,
+				F61495E8087FA87BDE6899C5 /* Lobby.js */,
+				72EF1F8BAFC4773F90AB1A32 /* Moon.css */,
+				1D044F1225F800BA80FFFC6A /* Moon.js */,
+				357964564F2A84E7FC3E6B04 /* Stage.css */,
+				3C3DFA78D8C77A67164FB16F /* Stage.js */,
+				F7A2CFDC204C5CE850D3A3D6 /* Assets */,
+			);
+			name = "离线游戏";
+			path = "../../Web端/JavaScript";
+			sourceTree = "<group>";
+		};
+		A77CCC402DA5FD7B31DE5FED /* JobsSlots */ = {
+			isa = PBXGroup;
+			children = (
+				086EDBD8ABBBB859F6143E8C /* JobsModules */,
+				AFADD58C200A18011051A1DA /* AppDelegate.swift */,
+				8F0521995002EA88EC78098C /* CabinetVC.swift */,
+				AB6FFA2859FC4035391F549B /* SceneDelegate.swift */,
+				AC9B8CD61085075125CCDBF1 /* Info.plist */,
+				9B86308EA168AD89A091A7DE /* Assets.xcassets */,
+			);
+			name = JobsSlots;
+			path = JobsSlots;
+			sourceTree = "<group>";
+		};
+		B50C76BA7544810BB6B00EF7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				39754E22D8D28009A8F1DE28 /* JobsSlots.app */,
+				6EC7AB91DC965AD7E463B6E6 /* JobsSlotsUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CB69EDB00F4170D75C6330C4 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				37E51F873D2C9204FA511929 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		DA882B02BF2802B7B23FE000 = {
+			isa = PBXGroup;
+			children = (
+				B50C76BA7544810BB6B00EF7 /* Products */,
+				CB69EDB00F4170D75C6330C4 /* Frameworks */,
+				A77CCC402DA5FD7B31DE5FED /* JobsSlots */,
+				5F79B0E118AD92636D15DC03 /* JobsSlotsUITests */,
+				8D540D0C3E2AEE4ED4E5C4C6 /* 离线游戏 */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1D2A088E23A15676DB42BE5D /* JobsSlots */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EBF62D2FD99F93346C0FBB5E /* Build configuration list for PBXNativeTarget "JobsSlots" */;
+			buildPhases = (
+				954E3814F09B6E32F5EE4E98 /* Sources */,
+				E5CB830AAB0C3B1EF8F372D8 /* Frameworks */,
+				698287979C73941CE95B2B66 /* Resources */,
+				3D48A8842A8D87617C048F17 /* 复制离线游戏 */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JobsSlots;
+			productName = JobsSlots;
+			productReference = 39754E22D8D28009A8F1DE28 /* JobsSlots.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FD0D02E28BFFF591C86B4385 /* JobsSlotsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 42372DFDDF1D22CDF08FE9EB /* Build configuration list for PBXNativeTarget "JobsSlotsUITests" */;
+			buildPhases = (
+				BDA3943EC9DFD523F6513086 /* Sources */,
+				BB15231667E86D1ABB2E2305 /* Frameworks */,
+				D4B5B6A9525FD3F0F7637E82 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				03E80FA75593B795CE3A867A /* PBXTargetDependency */,
+			);
+			name = JobsSlotsUITests;
+			productName = JobsSlotsUITests;
+			productReference = 6EC7AB91DC965AD7E463B6E6 /* JobsSlotsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2683259418B0FE26759F4792 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					FD0D02E28BFFF591C86B4385 = {
+						TestTargetID = 1D2A088E23A15676DB42BE5D;
+					};
+				};
+			};
+			buildConfigurationList = 4F2EE56FF46A1A2EB042353A /* Build configuration list for PBXProject "JobsSlots" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DA882B02BF2802B7B23FE000;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = B50C76BA7544810BB6B00EF7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1D2A088E23A15676DB42BE5D /* JobsSlots */,
+				FD0D02E28BFFF591C86B4385 /* JobsSlotsUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		698287979C73941CE95B2B66 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7CE7B167D6E521777C74265E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4B5B6A9525FD3F0F7637E82 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		954E3814F09B6E32F5EE4E98 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89B6488C870D57446F9A8996 /* AppDelegate.swift in Sources */,
+				0F9DB327E98B82F2A76E93C2 /* CabinetVC.swift in Sources */,
+				04B11AAD5458270145EF23CD /* SceneDelegate.swift in Sources */,
+				DC64229966A73B57BCDCE919 /* BaseVC.swift in Sources */,
+				0A5590DD4CD787689E430567 /* JobsWebKit.swift in Sources */,
+				CB4572C836238DDF7280EA21 /* NSObject+Make.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BDA3943EC9DFD523F6513086 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				87C63AC1084224816B0E8822 /* JobsSlotsUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		03E80FA75593B795CE3A867A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = JobsSlots;
+			target = 1D2A088E23A15676DB42BE5D /* JobsSlots */;
+			targetProxy = 040BFDE7D55590110EBD69BF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		10AC2D0CAFB93953A3463765 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		11B34AE0C6B78A0FC0CEDD19 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jobskits.slots.uitests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = JobsSlots;
+			};
+			name = Debug;
+		};
+		827F8B1698F7A54501489932 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = JobsSlots/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jobskits.slots;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B995321B2150D1E1F63C35E2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jobskits.slots.uitests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = JobsSlots;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E6E3E87B86EDE6A402EF9E39 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = JobsSlots/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jobskits.slots;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F28A5DB5479DA586F3DCF995 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		42372DFDDF1D22CDF08FE9EB /* Build configuration list for PBXNativeTarget "JobsSlotsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B995321B2150D1E1F63C35E2 /* Release */,
+				11B34AE0C6B78A0FC0CEDD19 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4F2EE56FF46A1A2EB042353A /* Build configuration list for PBXProject "JobsSlots" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F28A5DB5479DA586F3DCF995 /* Debug */,
+				10AC2D0CAFB93953A3463765 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EBF62D2FD99F93346C0FBB5E /* Build configuration list for PBXNativeTarget "JobsSlots" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				827F8B1698F7A54501489932 /* Release */,
+				E6E3E87B86EDE6A402EF9E39 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2683259418B0FE26759F4792 /* Project object */;
+}

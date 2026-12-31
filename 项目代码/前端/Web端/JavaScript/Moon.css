@@ -1,0 +1,214 @@
+/* 月影狼谷的上屏与图标独立于通用机柜，可复用在大厅和奖表。 */
+.pack-icon {
+  --ratio:1; display:inline-grid; position:relative; place-items:center;
+  vertical-align:middle; container-type:inline-size;
+}
+.pack-icon img {position:absolute; width:100%; height:100%; object-fit:contain;}
+.pack-gray,.pack-white,.pack-wild {--ratio:222/185;}
+.pack-icon b,.pack-logo,.pack-grand strong {
+  position:relative; font-weight:1000; font-family:Georgia,"Songti SC",serif;
+  color:#fff0bb; background:linear-gradient(#fff 13%,#ffe488 39%,#ec8824 61%,#fff3a4 84%,#eb7716 94%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .04em #572006) drop-shadow(0 .055em .02em #140516);
+}
+.pack-icon b {
+  font:1000 21cqw/1.2 "Arial Black",system-ui,sans-serif; transform:scaleX(.9);
+  filter:drop-shadow(.025em .04em #39102c) drop-shadow(0 .03em .07em #0a082b);
+}
+.pack-wild b {font-size:31cqw; transform:translateY(14%) scaleX(.95);}
+
+/* 同一张透明双狼使用真实比例分区取景。 */
+[data-cover="8"] .cover .portrait {
+  background-position:center bottom; background-size:auto 93%;
+}
+[data-cover="8"] .cover {
+  background:radial-gradient(circle at 53% 43%,#fffed3 0%,#ffa712 35%,#163f8c 36%,#0b1130 65%);
+}
+.pack-icon:is(.pack-gray,.pack-white) {
+  overflow:hidden; background:radial-gradient(ellipse at 58% 13%,#368fc1,#081449 71%); border-radius:5%;
+}
+.pack-icon:is(.pack-gray,.pack-white)::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  box-shadow:inset 0 0 0 2.2cqw var(--edge,#ffdc81),inset 0 -.5cqw 7cqw #151357;
+}
+.pack-icon.pack-white {--edge:#5bdeff;}
+.pack-icon.pack-gray img {width:156%; height:auto; top:0; left:-50%; clip-path:polygon(42% 0,100% 0,100% 100%,34% 100%,37% 64%);}
+.pack-icon.pack-white img {width:187%; height:auto; left:8%; top:-14%; clip-path:polygon(0 0,39% 0,41% 43%,37% 62%,48% 100%,0 100%);}
+
+body[data-game="8"] #app .machine {width:min(98vw,56.5svh,900px);}
+body[data-game="8"] #app .screen {
+  background:linear-gradient(#1d0d34 60%,#041333);
+  border-color:#92d7ff;
+  box-shadow:inset 0 0 .5cqw .14cqw #29d5ff,0 0 1.4cqw .35cqw #4646e3;
+}
+body[data-game="8"] .extra-hero {position:relative; width:100%; height:83cqw; overflow:hidden; border-radius:1cqw 1cqw 0 0;}
+.pack-scene {
+  --pack-metal:linear-gradient(175deg,#fff3ab,#f6b048 33%,#ffebae 49%,#b96717 80%,#fff0a1);
+  position:absolute; inset:0; overflow:hidden; isolation:isolate;
+  background:linear-gradient(#22102595 10%,#070c3e44 62%,#000329 100%),var(--pack-sky) left bottom/150% auto no-repeat,#13114a;
+  font:900 2cqw/1 "Arial Black",system-ui,sans-serif;
+}
+.pack-stars {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(circle,#fff 0 .07cqw,transparent .13cqw) 0 0/6.6cqw 5.6cqw,
+    radial-gradient(circle,#7bceff 0 .14cqw,transparent .22cqw) 2cqw 1cqw/13.2cqw 8.3cqw;
+  animation:pack-spark 3.4s ease-in-out infinite alternate;
+}
+.pack-logo {
+  position:absolute; top:0; width:100%; height:16%; text-align:center;
+  font-size:9cqw; letter-spacing:-.035em; white-space:nowrap; font-variant:small-caps; line-height:1.32;
+  background:linear-gradient(#ffcc50,#fff9d3 42%,#dda343 48%,#fff4a3 78%,#f79434);
+  -webkit-background-clip:text; background-clip:text;
+}
+.pack-logo::before,.pack-logo::after {
+  content:"✦"; font-size:.62em; display:inline-block; padding:0 3cqw; -webkit-text-fill-color:#76edff;
+}
+.pack-scene::before {
+  position:absolute; content:""; top:0; width:100%; height:21%;
+  background:radial-gradient(ellipse at center,#593133 8%,#28101a 67%,#df8130 83%,#452a26);
+  border-block:.45cqw solid #f4c363;
+}
+.pack-grand,.pack-meters>div {
+  display:flex; align-items:center; justify-content:space-around; color:#fffbd5;
+  text-shadow:0 .08em .09em #060823; border:.45cqw solid transparent;
+  border-radius:.7cqw; box-shadow:0 .32cqw .45cqw #060316b3,inset 0 .18cqw .25cqw #ffffff73;
+}
+.pack-grand {
+  position:absolute; top:15%; left:.7%; width:98.6%; height:19%; border-radius:4cqw;
+  background:linear-gradient(#2153ac,#001653 52%,#08102b) padding-box,var(--pack-metal) border-box;
+}
+.pack-grand b {font-size:6cqw; color:#93f6ff;}
+.pack-grand strong {font:1000 10.5cqw/1.17 "Arial Black",system-ui,sans-serif; text-shadow:none; letter-spacing:-.04em;}
+.pack-meters {
+  position:absolute; left:.7%; top:35%; bottom:13%; width:45%; display:grid;
+  gap:.65cqw; grid-template-rows:repeat(4,1fr);
+}
+.pack-meters>div {
+  display:grid; grid-template-columns:35% 30% 35%; text-align:center; border-color:var(--gem);
+  background:linear-gradient(#fff2,#fff0 49%,#0005 53%,#0001) padding-box,
+    linear-gradient(105deg,var(--gem),#100733 52%,#0e1335) padding-box;
+}
+.pack-meters b {font-size:3.65cqw;}
+.pack-meters strong {
+  color:var(--gem); font-size:5.9cqw; text-shadow:0 0 .77cqw var(--gem);
+  -webkit-text-stroke:.05em #fff; paint-order:stroke fill;
+}
+.pack-meters small {font-size:2.8cqw;}
+.pack-duo {
+  position:absolute; width:57.4%; right:-1%; bottom:0; z-index:2; pointer-events:none;
+  filter:drop-shadow(0 .16cqw .68cqw #372154); animation:pack-glow 4.6s ease-in-out infinite alternate;
+}
+.pack-wheel-box {
+  position:absolute; width:66%; right:-19%; top:36%; aspect-ratio:1; border-radius:50%;
+  padding:1.16cqw; background:var(--pack-metal);
+  box-shadow:0 0 0 .39cqw #a7f7ff,0 0 1.9cqw .64cqw #51ccffcf;
+  transition:transform .46s cubic-bezier(.25,.7,.2,1); z-index:1;
+}
+.pack-wheel-box.in-play {z-index:3; transform:translate(-53%,-26%) scale(.94); box-shadow:0 0 2cqw #19f8ff,0 0 0 120cqw #09062196;}
+.pack-wheel-box::after {
+  content:''; position:absolute; width:8%; height:10%; top:-2%; left:46%; z-index:2;
+  background:linear-gradient(90deg,#bf5703,#ffffe0,#ffa619); clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.pack-rotor {
+  position:relative; height:100%; border-radius:50%; overflow:hidden;
+  background:repeating-conic-gradient(from -30deg,#fff3b3 0deg .85deg,transparent .85deg 60deg),
+    radial-gradient(circle,#0002 26%,#080114a6 44%,#0002 65%),conic-gradient(from -30deg,var(--slices));
+  box-shadow:inset 0 0 0 .64cqw #020a33,inset 0 0 2cqw #2b0d05;
+}
+.pack-rotor::before {
+  content:''; position:absolute; inset:19%; border-radius:50%;
+  background:radial-gradient(ellipse at 70% 37%,#c5832480 6%,transparent 12%),
+    radial-gradient(ellipse at 44% 21%,#c5832444 8%,transparent 16%),
+    radial-gradient(circle at 35% 33%,#fff9aa,#e8aa37 51%,#bd5d0c 76%,#ffeb74);
+  border:.58cqw solid #fff8bc; box-shadow:0 0 1.7cqw .34cqw #fff8be;
+}
+.pack-rotor span {
+  position:absolute; inset:0 0 50%; display:grid; justify-items:center; padding-top:7%;
+  transform-origin:50% 100%; transform:rotate(var(--at)); font-size:4.25cqw; color:white;
+  text-shadow:0 .13em .07em #06072e,0 0 .17em #010115;
+}
+.pack-picked {filter:drop-shadow(0 0 .24em #ffff57);}
+.pack-note {
+  position:absolute; bottom:2.5%; left:1%; width:43%; color:#fff0ad; font-size:3.15cqw;
+  text-align:center; line-height:1.18; text-shadow:0 .13em .07em #040216;
+}
+body[data-game="8"] .machine .frame .reels {aspect-ratio:1.55; box-shadow:0 0 0 .21cqw #081936,0 0 0 .48cqw #fff2b5;}
+body[data-game="8"] .machine .cell .pack-icon {width:auto; height:96%; max-width:99%;}
+body[data-game="8"] .machine .cell .pack-icon:is(.pack-gray,.pack-white,.pack-wild) {width:98%; height:auto;}
+@keyframes pack-glow {from {filter:drop-shadow(0 0 .5cqw #8fdfff)} to {filter:drop-shadow(0 0 1.5cqw #dfb4ff)}}
+@keyframes pack-spark {from {opacity:.22;} to {opacity:.92;}}
+@media (max-width:700px) and (orientation:portrait) {
+  body[data-game="8"] #app .machine {width:min(100vw,50.5svh);}
+  body[data-game="8"] .extra-hero {height:76cqw;}
+}
+
+/* 横屏将奖池与双狼移到转轴左侧，让两块屏幕共享同一排操控键。 */
+@media (orientation:landscape) {
+  body[data-game="8"] #app .machine {
+    width:min(98.5vw,169svh);
+    --panel-width:37%;
+    --reel-ratio:1.62;
+  }
+  body[data-game="8"] #app .screen {
+    display:grid;
+    grid-template-columns:var(--panel-width) minmax(0,1fr);
+    grid-template-areas:"pack reels" "status status" "deck deck";
+    column-gap:.5cqw;
+    padding:.6cqw .65cqw .35cqw;
+  }
+  body[data-game="8"] .extra-hero {
+    grid-area:pack; height:auto; container-type:size;
+    border-radius:1.05cqw .24cqw .24cqw .24cqw;
+  }
+  body[data-game="8"] .frame {grid-area:reels; border-radius:.25cqw 1.05cqw .25cqw .25cqw; padding:.68cqw;}
+  body[data-game="8"] .machine .frame .reels {aspect-ratio:var(--reel-ratio);}
+  body[data-game="8"] .machine .cell .pack-icon:is(.pack-gray,.pack-white,.pack-wild) {
+    width:auto; height:98%;
+  }
+  body[data-game="8"] .strip {
+    grid-area:status; min-height:3.2cqw;
+    background:linear-gradient(#1d234a,#050923); border-color:#3183a2;
+  }
+  body[data-game="8"] .deck {grid-area:deck;}
+  body[data-game="8"] .deck>:is(div,.balance-key) {height:4.8cqw;}
+  body[data-game="8"] .console {padding:.7cqw 1cqw .95cqw;}
+
+  .pack-scene {
+    /* 背景月心 (200,95)/400 对准轮盘，避免横屏裁切后出现第二轮月亮。 */
+    background-image:linear-gradient(#170f30 20%,#0909362e 48%,#050e36d6 76%,#000329 81%),var(--pack-sky);
+    background-size:cover,100cqw auto;
+    background-position:0 0,24cqw calc(49.5cqh - 23.75cqw);
+  }
+  .pack-logo {
+    display:flex; align-items:center; justify-content:center;
+    height:12%; font-size:min(9.6cqw,9cqh);
+  }
+  .pack-grand {top:12%; height:16%;}
+  .pack-grand strong {font-size:min(11.5cqw,11.5cqh);}
+  .pack-meters {top:30%; bottom:14%; width:46%; gap:1.1cqw;}
+  .pack-meters>div {grid-template-columns:39% 31% 30%;}
+  .pack-meters b {font-size:3.85cqw;}
+  .pack-meters small {font-size:3.2cqw;}
+  .pack-meters strong {font-size:6.75cqw;}
+  .pack-wheel-box {
+    width:min(45cqw,39cqh); top:49.5%; right:auto; left:74%;
+    transform:translate(-50%,-50%); padding:.75cqw;
+  }
+  .pack-wheel-box.in-play {transform:translate(calc(-50% - 24cqw),-50%) scale(1.9);}
+  .pack-rotor span {font-size:min(3cqw,2.65cqh);}
+  .pack-duo {width:min(52cqw,47cqh); right:0;}
+  .pack-note {
+    display:grid; align-items:center; width:46%; bottom:1%; height:12%;
+    font-size:3.85cqw; text-wrap:balance;
+  }
+}
+@media (orientation:landscape) and (max-aspect-ratio:3/2) {
+  body[data-game="8"] #app .machine {--panel-width:34%; --reel-ratio:1.46;}
+  body[data-game="8"] .console {padding-block:1.35cqw 1.65cqw;}
+}
+@media (orientation:landscape) and (min-aspect-ratio:19/10) {
+  body[data-game="8"] #app .machine {width:min(99vw,180svh); --reel-ratio:1.81;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .pack-stars,.pack-duo {animation:none;}
+}
