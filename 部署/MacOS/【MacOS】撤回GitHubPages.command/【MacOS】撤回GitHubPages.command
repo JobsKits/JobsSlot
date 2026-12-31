@@ -9,7 +9,7 @@ readonly target="${0:A:h:h}/【MacOS】部署GitHubPages.command/【MacOS】部�
 
 function main() {
     if [[ "${1:-}" != --withdraw ]]; then
-        print '【MacOS】撤回GitHubPages.command · 默认不操作。使用 --withdraw [--remote GitHub]。'
+        print '【MacOS】撤回GitHubPages.command · 默认不操作。使用 --withdraw [--remote origin]。'
         print '此操作为 gh-pages 追加撤回提交，保留其它目录和历史版本。日志仅在终端，Ctrl+C 取消。'
         return 0
     fi

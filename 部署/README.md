@@ -29,7 +29,7 @@
 
 | 形式 | 打开方式 | 搬运范围 |
 | --- | --- | --- |
-| [**GitHub Pages**](https://docs.github.com/zh/pages) | 配置一次发布源，之后推送 `main` 自动发布。手动预览可用 [MacOS 快捷入口](./MacOS/README.md) | [发布与撤回](#pages) |
+| [**GitHub Pages**](https://docs.github.com/zh/pages) | [在线试玩](https://jobskits.github.io/JobsSlot/slots/)。直接推送 `JobsSlot/main` 自动发布。手动预览可用 [MacOS 快捷入口](./MacOS/README.md) | [发布与撤回](#pages) |
 | iPhone 与 iPad | 打开 [JobsSlots 工程](../项目代码/前端/移动端/iOS/JobsSlots.xcodeproj) | [运行和验证](../.测试/前端/移动端/iOS/README.md) |
 | Android | 使用 [**Android Studio**](https://developer.android.com/studio) 打开[安卓工程](../项目代码/前端/移动端/Android/README.md) | [打包和资源检查](../.测试/前端/移动端/Android/Check.cjs/README.md) |
 | 鸿蒙 | 使用 [**DevEco Studio**](https://developer.huawei.com/consumer/cn/deveco-studio/) 打开[鸿蒙工程](../项目代码/前端/移动端/鸿蒙/) | [离线构建和资源检查](../.测试/前端/移动端/鸿蒙/Harmony.cjs/README.md) |
@@ -62,10 +62,10 @@
 
 ### 3.1、<span id="automatic">推送后自动发布</span>
 
-1. 确认仓库的 [Pages 设置](https://github.com/JobsKits/JobsProds/settings/pages)允许公开游戏。若同站还有其他项目，先确认它们已完整保存在 `gh-pages` 的静态文件中，根目录包含 `.nojekyll`。如果现网由其他工作流、分支、目录或 Jekyll 构建，请先整合发布来源，避免覆盖现有站点。
+1. 确认仓库的 [Pages 设置](https://github.com/JobsKits/JobsSlot/settings/pages)允许公开游戏。若同站还有其他项目，先确认它们已完整保存在 `gh-pages` 的静态文件中，根目录包含 `.nojekyll`。如果现网由其他工作流、分支、目录或 Jekyll 构建，请先整合发布来源，避免覆盖现有站点。
 2. 在 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。允许仓库运行工作流，允许构建任务写入 `gh-pages`，在 `github-pages` 环境允许 `main` 部署。保留现有的审批及分支保护。无需个人访问令牌。
-3. 将[工作流](../../.github/workflows/SlotsPages.yml)、[部署目录](./MacOS/)和[完整网页](../项目代码/前端/Web端/JavaScript/)随代码提交到 `main`。每次推送 `main` 都触发 [角子机 Pages](https://github.com/JobsKits/JobsProds/actions/workflows/SlotsPages.yml)。其他分支、标签和拉取请求不发布。若首次推送先于设置完成，完成设置后在 Actions → 角子机 Pages → Run workflow 选择 `main` 分支和 `main` 内容重跑。
-4. 先核对 `build`，再核对 `deploy` 的结果和部署地址。预计入口为 [JobsProds 游戏大厅](https://jobskits.github.io/JobsProds/slots/)，实际地址以 Pages 给出的站址加 `slots/` 为准。检查大厅、11 个独立入口、浏览器后退与声音。具体测试见[本地隔离验证](../.测试/部署/【MacOS】验证GitHubPages.zsh/README.md)。
+3. 将[工作流](../.github/workflows/SlotsPages.yml)、[部署目录](./MacOS/)和[完整网页](../项目代码/前端/Web端/JavaScript/)随代码提交到 `main`。每次推送 `main` 都触发 [角子机 Pages](https://github.com/JobsKits/JobsSlot/actions/workflows/SlotsPages.yml)。其他分支、标签和拉取请求不发布。若首次推送先于设置完成，完成设置后在 Actions → 角子机 Pages → Run workflow 选择 `main` 分支和 `main` 内容重跑。
+4. 先核对 `build`，再核对 `deploy` 的结果和部署地址。[JobsSlot 根页](https://jobskits.github.io/JobsSlot/)自动跳转至[游戏大厅](https://jobskits.github.io/JobsSlot/slots/)。检查大厅、11 个独立入口、浏览器后退与声音。具体测试见[本地隔离验证](../.测试/部署/【MacOS】验证GitHubPages.zsh/README.md)。
 
 构建任务复用 [MacOS 发布脚本](./MacOS/【MacOS】部署GitHubPages.command/README.md)，把本次提交中的 46 个运行文件、合集大厅和 11 个机台入口合入临时站点的 `slots/`。保留同站根首页、`CNAME` 和其他项目。站点为空时另建根跳转页和 `.nojekyll`。发现未归属或人工改动的游戏目录、软链接、子模块、未纳入支持范围的隐藏内容或旧站构建配置时停止。新增机台、脚本或资源须同步脚本中的公开文件清单。
 
@@ -81,7 +81,7 @@
 | [发布](./MacOS/【MacOS】部署GitHubPages.command/【MacOS】部署GitHubPages.command) | `./MacOS/【MacOS】部署GitHubPages.command/【MacOS】部署GitHubPages.command --publish` |
 | [撤回](./MacOS/【MacOS】撤回GitHubPages.command/README.md) | `./MacOS/【MacOS】撤回GitHubPages.command/【MacOS】撤回GitHubPages.command --withdraw` |
 
-默认使用名为 `GitHub` 的远端，目标是 `gh-pages` 分支的 `slots/`。空站首次发布还会创建根入口和 `.nojekyll`。已有站点保留原根目录。详见[本地隔离测试](../.测试/部署/【MacOS】验证GitHubPages.zsh/README.md)。
+默认使用名为 `origin` 的远端，目标是 `gh-pages` 分支的 `slots/`。空站首次发布还会创建根入口和 `.nojekyll`。已有站点保留原根目录。详见[本地隔离测试](../.测试/部署/【MacOS】验证GitHubPages.zsh/README.md)。
 
 **自动模式下手动发布或撤回后**，在 Actions → 角子机 Pages → Run workflow 选择 `main` 分支，将 `source` 选为 **`gh-pages`**。此模式直接发布分支现状，不会重新添加已撤回的机台。仅有本产品的站点撤回后发布空站错误页，其他项目仍保留。下次推送 `main` 将再次发布游戏。若需持续下线，先暂停该工作流的后续自动运行，或在下一次推送前移除相应自动发布配置。
 

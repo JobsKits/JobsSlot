@@ -30,7 +30,7 @@
 | 手动发布 | `./【MacOS】快捷入口.command --publish` | 读取本机网页清单，更新发布分支 |
 | 手动撤回 | [撤回脚本](./【MacOS】撤回GitHubPages.command/README.md)附加 `--withdraw` | 移除归属可核对的游戏文件，保留共站项目和历史 |
 
-在当前目录的终端执行命令，回车确认，Ctrl+C 取消，日志只在终端。默认远端名为 `GitHub`，可用 `--remote origin` 指定已有远端。运行[隔离测试](../../.测试/部署/【MacOS】验证GitHubPages.zsh/README.md)时，Git 只连接临时裸仓库。
+在当前目录的终端执行命令，回车确认，Ctrl+C 取消，日志只在终端。默认远端名为 `origin`，可用 `--remote GitHub` 指定已有远端。运行[隔离测试](../../.测试/部署/【MacOS】验证GitHubPages.zsh/README.md)时，Git 只连接临时裸仓库。
 
 ## 二、<span id="flow">发布与恢复</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

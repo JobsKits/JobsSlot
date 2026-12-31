@@ -705,11 +705,11 @@ function sync_branch() {
 
 function main() {
     show_script_intro_and_wait "$@"
-    local mode="${1:---preview}" target=GitHub preview
+    local mode="${1:---preview}" target=origin preview
     [[ $# == 0 || $# == 1 || ( $# == 3 && "$2" == --remote ) ]] || pages_error '参数无效，请用 --help 查看用法'
     if (( $# == 3 )); then target="$3"; fi
     case "$mode" in
-        --help) print '用法：--preview | --publish [--remote GitHub] | --withdraw [--remote GitHub]'; return ;;
+        --help) print '用法：--preview | --publish [--remote origin] | --withdraw [--remote origin]'; return ;;
         --preview|--publish|--withdraw) ;;
         *) pages_error '未知操作，请使用 --help' ;;
     esac

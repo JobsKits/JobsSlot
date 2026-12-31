@@ -30,7 +30,7 @@
 ```
 
 - 双击[快捷入口](../【MacOS】快捷入口.command)、无参数或 `--preview` 只在 `.发布包/GitHubPages/Preview.随机值/slots/` 新建预览。打开 `index.html` 看大厅。旧预览保留，可单独删除。预演无需联网，不读取 Git 认证。
-- `--publish` 读取本地 Git 配置中的作者和 `GitHub` 远端推送地址。远端名为 `origin` 时加 `--remote origin`。支持标准 GitHub HTTPS 或 SSH 地址，不要在地址中写凭据。测试可传本地裸仓库的绝对路径。
+- `--publish` 读取本地 Git 配置中的作者和 `origin` 远端推送地址。远端名为 `GitHub` 时加 `--remote GitHub`。支持标准 GitHub HTTPS 或 SSH 地址，不要在地址中写凭据。测试可传本地裸仓库的绝对路径。
 - 交互终端按回车继续，Ctrl+C 可取消。无终端时仅显式给出发布参数才写远端。日志显示在终端。脚本不会改动开发分支、暂存区或仓库设置。
 
 ## 二、<span id="scope">发布范围与恢复</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

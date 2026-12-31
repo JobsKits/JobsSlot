@@ -22,7 +22,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：73（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：80（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+**[打开游戏大厅](https://jobskits.github.io/JobsSlot/slots/)** · [自动发布记录](https://github.com/JobsKits/JobsSlot/actions/workflows/SlotsPages.yml) · [部署与撤回](./部署/README.md#pages)
 
 [逐端接入](./.接入示例/README.md) · [接入网页](./.接入示例/index.html) · [接口参考](./.接入示例/api.html)
 
@@ -53,7 +55,17 @@
 
 桌面和触控共用一个浏览器版本。保留工程的相对目录即可双击合集文件，也能从[项目代码](./项目代码/README.md)打开 [JavaScript/index.html](./项目代码/前端/Web端/JavaScript/index.html)。只携带一个文件时，用[打包工具](./项目代码/前端/Web端/JavaScript/构建/Build.cjs/README.md)生成大厅或指定机台的便携版。见[离线部署](./部署/README.md)。
 
-[iOS](./项目代码/前端/移动端/iOS/JobsSlots.xcodeproj)、[Android](./项目代码/前端/移动端/Android/README.md) 和[鸿蒙](./项目代码/前端/移动端/鸿蒙/)在构建时嵌入同一套网页，不需要服务器，各自保留存档。iOS 使用 Xcode 的 Copy Files 阶段复制网页和素材，脚本沙盒保持开启。iPhone、iPad 及 Android 模拟器已验，鸿蒙未签名包已构建并核对资源。三端真机待验。[部署脚本](./部署/README.md#pages)默认只生成本地站点。首次在[仓库 Pages 设置](https://github.com/JobsKits/JobsProds/settings/pages)选择 GitHub Actions，之后每次向 `main` 推送，由[工作流](../.github/workflows/SlotsPages.yml)发布至 `slots/`。已核对本地隔离站点和共站撤回，未向远端发布。
+[iOS](./项目代码/前端/移动端/iOS/JobsSlots.xcodeproj)、[Android](./项目代码/前端/移动端/Android/README.md) 和[鸿蒙](./项目代码/前端/移动端/鸿蒙/)在构建时嵌入同一套网页，不需要服务器，各自保留存档。iOS 使用 Xcode 的 Copy Files 阶段复制网页和素材，脚本沙盒保持开启。iPhone、iPad 及 Android 模拟器已验，鸿蒙未签名包已构建并核对资源。三端真机待验。
+
+[JobsSlot](https://github.com/JobsKits/JobsSlot) 独立发布。向本仓 `main` 推送后，[工作流](./.github/workflows/SlotsPages.yml)调用[部署脚本](./部署/README.md#pages)，在 [GitHub Pages](https://jobskits.github.io/JobsSlot/) 发布大厅与 11 台游戏。双击本地脚本只生成预览。
+
+```mermaid
+flowchart LR
+    A["推送 JobsSlot main"] --> B{"发布源与网页资源检查"}
+    B -->|通过| C["同步 gh-pages 并部署静态站点"]
+    B -->|失败| D["保留上一版，修复后重跑"]
+    C --> E["进入游戏大厅"]
+```
 
 ```mermaid
 flowchart TD

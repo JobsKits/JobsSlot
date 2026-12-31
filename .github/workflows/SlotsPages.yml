@@ -1,0 +1,152 @@
+name: 角子机 Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source:
+        description: main 从源码发布，gh-pages 同步手动发布或撤回后的整站
+        type: choice
+        options: [main, gh-pages]
+        default: main
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' && !github.event.deleted
+    runs-on: macos-15
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      revision: ${{ steps.site.outputs.revision }}
+    steps:
+      - name: 核对 Pages 发布源
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type') || {
+            echo '::error::请先在 Settings → Pages 选择 GitHub Actions，并检查 Pages 读取权限。'
+            exit 1
+          }
+          if [[ "$mode" != workflow ]]; then
+            echo '::error::未切换到 GitHub Actions 发布源，保留现有站点。'
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            项目代码/前端/Web端/JavaScript
+            部署/MacOS
+
+      - name: 从独立仓库组装完整静态站点
+        id: site
+        shell: /bin/zsh -f {0}
+        env:
+          SOURCE: ${{ inputs.source || 'main' }}
+        run: |
+          set -euo pipefail
+          setopt NO_NOMATCH
+          git --version
+          zsh --version
+          branch=refs/heads/gh-pages
+          site="$RUNNER_TEMP/pages"
+          staging="$RUNNER_TEMP/staging.git"
+          mkdir "$site"
+          git init -q --bare "$staging"
+          before=$(git ls-remote --refs origin "$branch" | cut -f1)
+          if [[ -n "$before" ]]; then
+            git fetch --quiet --no-tags origin "$branch"
+            [[ "$(git rev-parse FETCH_HEAD)" == "$before" ]] || exit 1
+            git push -q "$staging" "$before:$branch"
+          fi
+
+          if [[ "$SOURCE" == main ]]; then
+            git config --local user.name 'github-actions[bot]'
+            git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            /bin/zsh '部署/MacOS/【MacOS】部署GitHubPages.command/【MacOS】部署GitHubPages.command' --publish --remote "$staging"
+          elif [[ "$SOURCE" != gh-pages || -z "$before" ]]; then
+            echo '::error::请先从 main 发布一次，当前没有可同步的 gh-pages。'
+            exit 1
+          fi
+          git fetch -q --no-tags "$staging" "$branch"
+          revision=$(git rev-parse FETCH_HEAD)
+          git ls-tree -rz "$revision" > "$RUNNER_TEMP/paths"
+          if [[ -s "$RUNNER_TEMP/paths" ]]; then
+            # 不执行任意分支里的脚本，旧站必须明确是可直接发布的静态目录。
+            git cat-file -e "$revision:.nojekyll" || {
+              echo '::error::gh-pages 没有根 .nojekyll，可能需要 Jekyll。已停止，未改动站点。'
+              exit 1
+            }
+            while IFS=$'\t' read -rd '' meta file; do
+              [[ "$meta" == (100644|100755)' blob '* ]] || {
+                echo '::error::拒绝包含软链接或子模块的站点。'
+                exit 1
+              }
+              case "/$file" in
+                /.nojekyll|/slots/.jobs-slots-v1) ;;
+                */.*|*/_config.yml|*/_config.yaml|*/Gemfile|*/_layouts/*|*/_includes/*)
+                  echo '::error::旧站包含隐藏内容或构建配置，请先核对静态发布范围。'
+                  exit 1 ;;
+              esac
+            done < "$RUNNER_TEMP/paths"
+            git archive --format=tar "$revision" | tar -xf - -C "$site"
+          else
+            # 撤回唯一项目后用空站错误页替换上一份在线制品。
+            printf '%s\n' '<!doctype html><title>404</title><h1>404</h1>' > "$site/404.html"
+          fi
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "before=$before" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/pages
+
+      - name: 核对来源并快进更新发布分支
+        shell: bash
+        env:
+          BEFORE: ${{ steps.site.outputs.before }}
+          REVISION: ${{ steps.site.outputs.revision }}
+        run: |
+          branch=refs/heads/gh-pages
+          main=$(git ls-remote --refs origin refs/heads/main | cut -f1)
+          tip=$(git ls-remote --refs origin "$branch" | cut -f1)
+          if [[ "$main" != "$GITHUB_SHA" || "$tip" != "$BEFORE" ]]; then
+            echo '::error::来源分支或发布分支已变化，请从最新 main 重新运行。'
+            exit 1
+          fi
+          if [[ "$REVISION" != "$BEFORE" ]]; then
+            git push origin "$REVISION:$branch"
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: 确认等待部署期间没有新的发布或撤回
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ needs.build.outputs.revision }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/gh-pages" --jq '.object.sha')
+          [[ "$current" == "$REVISION" ]]
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

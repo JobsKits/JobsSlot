@@ -29,7 +29,7 @@
 ./【MacOS】撤回GitHubPages.command --withdraw
 ```
 
-- 默认远端名为 `GitHub`，可追加 `--remote origin` 或本地测试裸仓库绝对路径。无终端模式只在显式传入 `--withdraw` 时执行。
+- 默认远端名为 `origin`，可追加 `--remote GitHub` 或本地测试裸仓库绝对路径。无终端模式只在显式传入 `--withdraw` 时执行。
 - 校验 `gh-pages` 的 `slots/` 归属和文件内容，确认没有手动改动后，用新提交移除该目录。只移除首次为空站创建且内容未改的根入口。有共享内容时保留 `.nojekyll`。
 - 不删除分支、历史、浏览器存档或 Pages 设置。使用 [GitHub Actions 发布源](../../README.md#manual)时，撤回后在「角子机 Pages」选择 `main` 分支和 `gh-pages` 内容同步下线，再确认 `slots/` 不可达和同站其他页面正常。下次推送 `main` 会再次部署，需持续下线时暂停自动工作流。仅沿用分支发布时等待 Pages 构建后检查网址。需要恢复时可重新运行发布入口。
 
