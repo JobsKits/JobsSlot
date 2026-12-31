@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' && !github.event.deleted
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
       contents: write
@@ -41,6 +41,15 @@ jobs:
             echo '::error::未切换到 GitHub Actions 发布源，保留现有站点。'
             exit 1
           fi
+
+      - name: 准备发布脚本需要的 zsh
+        shell: bash
+        run: |
+          if [[ ! -x /bin/zsh ]]; then
+            sudo apt-get -o Acquire::Retries=3 update -qq
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends zsh
+          fi
+          /bin/zsh --version
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
