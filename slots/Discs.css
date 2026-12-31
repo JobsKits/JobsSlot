@@ -1,0 +1,137 @@
+/* 红锣为拉丝金属，玉盘的内外环用不同的折射高光。 */
+.disc-face {
+  --ratio:1; --spark:#fff7a8; --colour:#ffc122; --edge:#963100;
+  display:inline-grid; place-items:center; position:relative; container-type:inline-size;
+  border-radius:50%; isolation:isolate; aspect-ratio:1;
+  background:
+    radial-gradient(circle,#0000 57%,#410a08b5 59%,#fff47b66 63%,#ffd43500 65%,#53300b 70%),
+    repeating-radial-gradient(circle,#0000 0 3%,#fffcbd55 3.8%,#00000024 4.8%),
+    conic-gradient(from -35deg,var(--edge),var(--spark),var(--colour),var(--edge),var(--colour),var(--spark),var(--colour),var(--edge));
+  box-shadow:0 .07em .03em #672306;
+}
+.disc-face.disc-red {--colour:#ed1f1c; --spark:#ffb769; --edge:#790020;}
+.disc-face.disc-green {--colour:#0bbc5c; --spark:#c4ffb8; --edge:#015a47;}
+.disc-face.disc-extra {--colour:#724cd8; --spark:#ffd0ff; --edge:#170f86;}
+.disc-face.disc-wild {--colour:#2ca5e9; --spark:#9dfffe; --edge:#2d145c;}
+.disc-face.jewel {
+  background:
+    radial-gradient(ellipse at 31% 12%,#fffff5dd 0%,#fffff522 14%,transparent 27%),
+    radial-gradient(circle,#0000 55%,#fcffc187 56%,#532e1361 59%,#fff0 62%,#ccfffba1 66%,#763504 71%),
+    conic-gradient(from 125deg,var(--spark),var(--colour),var(--edge),var(--spark),var(--colour),var(--edge),var(--spark));
+  box-shadow:0 .06em .04em var(--edge),inset 0 0 .4em var(--spark);
+}
+.disc-face img {position:absolute; width:100%; height:100%; inset:0;}
+.disc-face::before,.disc-face i {
+  content:""; position:absolute; inset:15%; border-radius:50%;
+  background:radial-gradient(ellipse at 49% 14%,#ffffff4d,transparent 56%),
+    radial-gradient(ellipse at 49% 92%,var(--colour),var(--edge) 103%);
+  box-shadow:inset 0 2cqw 4cqw #15010d73,inset 0 -1cqw 1cqw #fff9957f;
+}
+.bronze::before {opacity:.68;}
+.disc-face i {
+  inset:29%; background:radial-gradient(ellipse at 34% 21%,#ffffcc,var(--colour) 39%,var(--edge) 78%,var(--spark));
+  box-shadow:0 2cqw 4cqw var(--edge),inset 0 1cqw 1cqw var(--spark),0 0 0 2cqw #fffcc340;
+}
+.disc-face.jewel i {
+  inset:30%; border:5cqw solid #ffdc72; transform:rotate(45deg); border-radius:6%;
+  background:linear-gradient(45deg,#fffbe1,var(--colour) 37%,var(--edge));
+}
+.disc-face b {
+  position:relative; font:1000 var(--size)/1 "Arial Black",system-ui,sans-serif;
+  color:#fffddc; text-shadow:0 .06em .012em #541a00,0 .09em .1em #47000b;
+  letter-spacing:-.04em; -webkit-text-stroke:.09em #651c02; paint-order:stroke fill;
+}
+.disc-face:is(.disc-gold,.disc-yellow) b {
+  color:#3a0c00; -webkit-text-stroke:.075em #fffeaf; text-shadow:0 .05em .08em #fff2ab;
+}
+.cell .symbol.disc-face {width:auto; max-width:98%; height:95%; filter:drop-shadow(0 .28cqw .35cqw #1c0507bf);}
+.disc-face::after,.disc-shine {
+  position:absolute; content:""; inset:6%; border-radius:50%; pointer-events:none;
+  background:linear-gradient(114deg,#fff0 35%,#fffeb491 46%,#fff 50%,#fff0 58%) left / 280% 100%;
+  opacity:0;
+}
+:is(.held,.hot,.collecting,.falling) .disc-face::after,.disc-face:is(.falling,.hot)::after,.disc-shine {
+  animation:disc-light 2.3s ease-in-out infinite;
+}
+:is(.held,.hot,.collecting) .disc-face img {animation:disc-glow 1.12s ease-in-out alternate infinite;}
+:is(.held,.hot,.collecting) .disc-face b {animation:disc-bump .96s ease-in-out alternate infinite;}
+[data-game="9"] #app {--felt:#741725; --dark:#200719;}
+[data-game="10"] #app {--felt:#065047; --dark:#051827;}
+:is([data-game="9"],[data-game="10"]) .extra-hero {
+  position:relative; display:block; width:100%; height:23cqw; overflow:hidden; border-radius:1cqw 1cqw 0 0;
+}
+.disc-scene,.disc-cover {
+  position:absolute; inset:0; display:block; overflow:hidden; isolation:isolate; background:center / cover no-repeat;
+  --low:#770223; --high:#e61a1e;
+}
+.lotus {--low:#064547; --high:#069d69;}
+.disc-scene::before,.disc-cover::before {
+  position:absolute; inset:0; content:""; pointer-events:none;
+  background:linear-gradient(165deg,#24041833,transparent 40%,#ffb12a2b 76%,#28051b57),linear-gradient(0deg,#1f093451,transparent 40%);
+}
+.disc-score {
+  position:absolute; inset:13% 27% 13% 27%; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; text-align:center; border:.5cqw solid transparent; border-radius:4cqw .7cqw;
+  background:radial-gradient(ellipse at 50% 16%,var(--high),var(--low) 79%) padding-box,
+    linear-gradient(140deg,#ffea95,#ae3b04 19%,#fff887 45%,#ef891f 62%,#fff5bd 80%,#e37c18) border-box;
+  box-shadow:0 0 0 .2cqw #803514,0 .7cqw 1.2cqw #39062fae,inset 0 .2cqw .3cqw #ffffff8f,inset 0 -.4cqw .65cqw #27010f85;
+  font:1000 3.1cqw/1.08 "Arial Black",system-ui,sans-serif; color:#ffeda8;
+  text-shadow:0 .1em .11em #2a071c;
+}
+.disc-score strong {
+  font:1000 min(8cqw,calc(56cqw / var(--digits)))/1.1 "Arial Black",system-ui,sans-serif;
+  color:#fff9d6; letter-spacing:-.025em; text-shadow:0 .06em 0 #9e460b,0 .105em .09em #2c0013;
+}
+.disc-score small {font-size:1.92cqw;}
+.in-prize .disc-score strong {font-size:min(6.8cqw,calc(56cqw / var(--digits)));}
+.disc-emblem {position:absolute; top:1%; right:1%; height:98%; aspect-ratio:1; display:block;}
+.disc-stand {position:absolute; inset:0; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 .47cqw .45cqw #43171a85);}
+.disc-emblem .disc-face {
+  position:absolute; height:74%; left:13%; top:21%; transform-origin:50% -7%;
+  filter:drop-shadow(0 .4cqw .5cqw #421504a1);
+}
+.disc-shine {inset:22% 14% 6%;}
+.lotus .disc-stand {top:auto; bottom:0; height:auto;}
+.lotus .disc-emblem .disc-face {height:76%; left:12%; top:1%;}
+.lotus .disc-shine {inset:2% 13% 24%;}
+.in-prize.gong .disc-emblem .disc-face {animation:gong-swing .92s ease-out 3;}
+.in-prize.lotus .disc-emblem .disc-face {animation:disc-bump 1.3s ease-in-out infinite alternate;}
+.disc-cover .disc-emblem {height:83%; top:0; left:50%; transform:translateX(-50%);}
+.disc-title {
+  position:absolute; z-index:1; top:53%; left:1%; width:25%; transform:translateY(-50%) rotate(-4deg);
+  font:950 4.1cqw/.98 Georgia,"Songti SC",serif; text-align:center;
+  color:#fff9a7; background:linear-gradient(#fffcdc,#ffd14a 32%,#fff8b4 45%,#ffae13 66%,#fff4ab);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .065em #752500) drop-shadow(0 .12em .02em #4d050e) drop-shadow(0 0 .14em #480725);
+}
+.disc-title:lang(zh) {font-size:5.6cqw; letter-spacing:-.05em;}
+.disc-lamps {position:absolute; inset:0 74% auto 0; height:32%; display:flex; justify-content:space-evenly;}
+.disc-lamps i {
+  position:relative; width:16%; height:70%; border-radius:50%; border-block:.38cqw solid #ffd16e;
+  transform-origin:50% -50%; animation:lamp-rock 4s ease-in-out alternate infinite;
+  background:repeating-linear-gradient(90deg,#56092345 0 4%,#0000 5% 22%),
+    radial-gradient(ellipse,#fff7a5,#ff8b2a 31%,#cb2021 69%,#6d0a2a);
+  box-shadow:0 0 1cqw #ffe12fb0;
+}
+.disc-lamps i:nth-child(2) {margin-top:-7%; animation-delay:-2s;}
+.disc-lamps i::before,.disc-lamps i::after {content:""; width:10%; height:60%; background:#ffd670; position:absolute; left:45%; top:-70%;}
+.disc-lamps i::after {top:106%; height:30%; background:#cd1f28; border-block:.23cqw solid #ffc234;}
+@keyframes lamp-rock {from{transform:rotate(-7deg)} to{transform:rotate(8deg)}}
+@keyframes disc-glow {from{filter:brightness(.98)} to{filter:brightness(1.3) drop-shadow(0 0 1.8cqw #ffffa7)}}
+@keyframes disc-bump {from{transform:scale(.99)} to{transform:scale(1.07)}}
+@keyframes disc-light {0%,20%{background-position:100% 0; opacity:0} 42%{opacity:.85} 66%,100%{background-position:0 0; opacity:0}}
+@keyframes gong-swing {0%,100%{transform:none} 20%{transform:rotate(10deg)} 66%{transform:rotate(-6deg)}}
+@media(max-width:700px) and (orientation:portrait) {
+  :is([data-game="9"],[data-game="10"]) .extra-hero {height:41cqw;}
+  .disc-scene {background-position:72% 52%;}
+  .disc-score {inset:20% 33% 11% 3%; font-size:5cqw;}
+  .disc-score strong {font-size:min(10cqw,calc(82cqw / var(--digits)));}
+  .in-prize .disc-score strong {font-size:min(9.2cqw,calc(82cqw / var(--digits)));}
+  .disc-score small {font-size:3cqw;}
+  .disc-title,.disc-title:lang(zh) {width:66%; left:2%; font-size:5.9cqw; top:9%; transform:translateY(-50%);}
+  .disc-emblem {height:76%; top:16%; right:0;}
+  .disc-lamps {left:70%; right:0; height:17%;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .disc-scene *,.disc-face img,.disc-face b,.disc-face::after,.disc-shine {animation:none !important;}
+}

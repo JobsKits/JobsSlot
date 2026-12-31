@@ -1,0 +1,328 @@
+.stake-bank {display:flex;align-items:center;gap:.76cqw;}
+.stake-bank .key {width:5.5cqw;font-size:2.35cqw;}
+.stake-bank .times {
+  color:#fff8c1;font:900 2.65cqw/1 Arial;border-color:#fff1a9;
+  background:linear-gradient(#6299ff,#164697 45%,#081c57 50%,#1654be);
+  text-shadow:0 .12em .12em #000a;
+}
+.engraved {
+  font:1000 clamp(19px,9cqw,38px)/1.15 Georgia,"Songti SC",serif;
+  white-space:nowrap;display:block;text-align:center;
+  background:linear-gradient(#fffbbb,#ffb025 52%,#fff38b 58%,#ffa129);
+  color:#ffd073;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(1px 1px #b73809) drop-shadow(-1px 0 #451201) drop-shadow(0 .08em #68200c);
+}
+:lang(zh) .engraved {font-size:clamp(24px,12cqw,46px);letter-spacing:.06em;}
+[data-cover="8"] .portrait {background-position:center;}
+[data-game="8"] .marquee,[data-game="9"] .marquee,[data-game="10"] .marquee {display:none;}
+[data-game="8"] .frame .cell {height:25%;}
+[data-game="8"] .frame .reel {background:linear-gradient(90deg,#c7a65f,#fff4b6 6%,#fffad3 40%,#ffeea4 93%,#ac7333);}
+[data-game="8"] .frame .cell {border-bottom:1px solid #ad7c3559;}
+[data-game="8"] .frame .cell .symbol {filter:drop-shadow(0 .18cqw .13cqw #2411497a);}
+[data-game="8"] .frame .cell[data-kind=wild] {background:radial-gradient(#183797,#0c0c2e);}
+[data-game="8"] .frame .reels {aspect-ratio:2.45;background:#bc8533;}
+[data-game="8"] .frame {background:linear-gradient(#dfffff,#1682a9 1%,#104268,#017d8f 99%,#bdfafa);}
+[data-game="8"] .frame .hot {box-shadow:inset 0 0 0 .35cqw #ff273f,inset 0 0 1.5cqw #ff9d00a6;}
+[data-game="8"] .frame .routes {stroke:#df1843;}
+[data-game="10"] #app {--felt:#154747;--dark:#041b27;}
+[data-game="9"] #app {--felt:#72142d;--dark:#21071c;}
+.pack-star {position:absolute;right:8%;top:3%;color:#fff44d;text-shadow:0 1px 2px black;}
+/* 三台的普通转轴共用秦皇蓝底和金边，特殊盘及金额各自绘制。 */
+:is([data-game="9"],[data-game="10"]) .frame {
+  --nickel:var(--rail);
+  background:var(--nickel);
+}
+:is([data-game="9"],[data-game="10"]) .frame .reels {
+  background:var(--nickel);border-radius:.28cqw;gap:.34cqw;
+  box-shadow:0 0 0 .22cqw #632707,0 0 0 .55cqw #ffe69c;
+}
+:is([data-game="9"],[data-game="10"]) .frame .reel {
+  background:linear-gradient(90deg,#01083799,transparent 15% 85%,#01083799),
+    linear-gradient(#071065,#0c2fdc 38%,#091da9 72%,#060850);
+}
+:is([data-game="9"],[data-game="10"]) .frame .cell.held {background:#091568;}
+:is([data-game="9"],[data-game="10"]) .frame .reel.rolling .pass {opacity:.55;}
+@media(max-width:700px) and (orientation:portrait) {
+  .stake-bank {grid-column:1;grid-row:1;gap:1.1cqw;}
+  .stake-bank .key {width:9.25cqw;font-size:4cqw;}
+  .stake-bank .times {flex:none;font-size:4.7cqw;}
+  [data-game="8"] .frame .reels {aspect-ratio:1.2;}
+}
+@media(max-height:530px) and (orientation:landscape) {
+  [data-game="8"] .machine {width:min(98vw,103svh);}
+  [data-game="8"] .frame .reels {aspect-ratio:2.8;}
+}
+
+[data-cover="3"] .portrait { background-position: center 14%; background-size: cover; }
+
+/* 秦皇、金锣和玉盘牌面的皇冠与双色描边，读屏名仍来自图集。 */
+:is([data-game="3"],[data-game="9"],[data-game="10"]) .symbol:is([aria-label="K"],[aria-label="国王牌"],[aria-label="Q"],[aria-label="王后牌"]) {
+  position:relative;
+  container-type:inline-size;
+  background-image:none!important;
+  --enamel:linear-gradient(#fff598 21%,#ffb219 39%,#ffea7d 44%,#ff9400 50%,#db2300 82%);
+}
+:is([data-game="3"],[data-game="9"],[data-game="10"]) .symbol:is([aria-label="K"],[aria-label="国王牌"],[aria-label="Q"],[aria-label="王后牌"])::before {
+  content:"K";position:absolute;inset:0;display:grid;place-items:center;
+  color:transparent;background:var(--enamel);background-clip:text;
+  font:1000 101cqw/1 Georgia,serif;transform:scale(.99,1.07) translateY(5%);
+  -webkit-text-stroke:1.35cqw #fff8c4;
+  filter:drop-shadow(.2cqw 2cqw #7d1400) drop-shadow(0 0 1.5cqw #0f0534);
+}
+:is([data-game="3"],[data-game="9"],[data-game="10"]) .symbol:is([aria-label="K"],[aria-label="国王牌"],[aria-label="Q"],[aria-label="王后牌"])::after {
+  content:"";position:absolute;left:11%;top:8%;width:34%;height:24%;
+  clip-path:polygon(0 8%,29% 44%,50% 0,70% 44%,100% 8%,83% 86%,18% 86%,19% 94%,81% 94%,80% 100%,20% 100%);
+  background:linear-gradient(#fff6b3 5%,#ffdb52 45%,#ba5700 58%,#fff9a4 66%,#ffc619);
+}
+:is([data-game="3"],[data-game="9"],[data-game="10"]) .symbol:is([aria-label="Q"],[aria-label="王后牌"])::before {
+  content:"Q";transform:scale(.95,.99) translate(-5%,-4%);
+  --enamel:linear-gradient(#ffffc8 20%,#ffd500 40%,#fff970 44%,#ffdb00 55%,#eba200 85%);
+}
+:is([data-game="3"],[data-game="9"],[data-game="10"]) .symbol:is([aria-label="Q"],[aria-label="王后牌"])::after {
+  left:78%;top:34%;width:22%;height:29%;transform:rotate(10deg);
+}
+[data-scene^=qin] .bets .key[aria-pressed="false"] {
+  color:#c4eaff;border-color:#8bb7ff;text-shadow:0 .08em .12em #020430;
+  background:linear-gradient(#4b75dd,#164eb1 43%,#092576 51%,#2056ce 93%,#09163c);
+  box-shadow:0 .35cqw 0 .44cqw #080714,inset 0 0 1.1cqw #649bfc;
+}
+
+/* 金矿的普通盘和奖励盘共享读数顺序。 */
+[data-game="0"] .machine {
+  --coal:linear-gradient(#251337,#070519 43%,#121126 72%,#050414);
+  --ore:linear-gradient(#fff8bc,#de8d25 33%,#ffde87 73%,#a24c11);
+}
+[data-game="0"] .machine:not([data-scene]) .frame {
+  padding:1.15cqw;
+  background:radial-gradient(ellipse at 48% 100%,#b32388,transparent 63%),
+    linear-gradient(#361019 0%,#881f2d 10%,#22103f 58%,#711470 100%);
+}
+[data-game="0"] .machine:not([data-scene]) .frame .reels {
+  aspect-ratio:2.94;
+  gap:.24cqw;border-radius:.2cqw;
+  background:var(--ore);box-shadow:0 0 0 .3cqw #ffc769,0 0 0 .5cqw #852c13,0 .4cqw 1.1cqw #07021c;
+}
+[data-game="0"] .machine:not([data-scene]) .reel {
+  background:linear-gradient(90deg,#0306269c,transparent 15% 85%,#02001b6b),
+    linear-gradient(#10103f,#1c2473 49%,#0f0e37);
+}
+[data-game="0"] .machine:not([data-scene]) .engine-award::before,
+[data-game="0"] .engine-award.falling::before {
+  inset:0 auto auto 50%;height:75%;aspect-ratio:1;
+  transform:translateX(-50%) scaleX(1.15);
+  background:var(--mine-tiles) 87.56% 87.06% / 278.667% 278.667% no-repeat;
+}
+[data-game="0"] .rolling .hold-strip .pass {opacity:.34;filter:grayscale(.45);}
+[data-game="0"] .mine-wild {position:relative;}
+[data-game="0"] .cell .mine-wild::after {
+  content:"WILD";position:absolute;inset:auto 8% 7%;text-align:center;
+  font:1000 1.9cqw/1.1 Arial,sans-serif;color:#fff8b7;text-shadow:0 .1em .15em #610d08;
+  background:linear-gradient(#fa8200,#b01b0c 45%,#740722);border:.1cqw solid #ffe590;border-radius:.34cqw;
+}
+[data-game="0"] .cell .mine-wild:lang(zh)::after {content:"百搭";}
+[data-game="0"] .strip {
+  background:linear-gradient(#741676,#390f52);color:#fff1b0;
+  border:0;text-shadow:0 .1em .2em #130219;
+}
+[data-game="0"] .deck {
+  grid-template-columns:1fr 1.08fr 1fr;gap:0;
+  background:linear-gradient(#390f52,#1a0d46 80%,#0d0a24);padding:.45cqw 4.2cqw .96cqw;
+}
+[data-game="0"] .deck>:is(div,.balance-key) {
+  flex-direction:column-reverse;justify-content:center;border-radius:6cqw;
+  gap:.2cqw;box-shadow:inset 0 .16cqw .08cqw #713c69;
+  height:5.85cqw;border:.2cqw solid transparent;background:var(--coal) padding-box,var(--ore) border-box;
+}
+[data-game="0"] .deck .balance-key {margin-right:-3cqw;padding-right:3.4cqw;}
+[data-game="0"] .deck div:has(#bet) {order:3;margin-left:-3cqw;padding-left:3.4cqw;}
+[data-game="0"] .deck div:has(#win) {
+  z-index:1;margin-block:-.5cqw;height:6.85cqw;box-shadow:0 .35cqw .5cqw #070427, inset 0 0 1cqw #67458755;
+}
+[data-game="0"] .deck strong {font-size:3.1cqw;line-height:1;}
+[data-game="0"] .deck #win {color:#fffde9;font-size:3.9cqw;}
+[data-game="0"] .deck small {line-height:1;color:#ffeacf;font-size:1.31cqw;}
+[data-game="0"] .balance-key svg {position:absolute;left:6%;top:50%;transform:translateY(-50%);width:2.8cqw;height:2.8cqw;}
+[data-game="0"] .deck .balance-key {position:relative;}
+@media (orientation:portrait) and (max-width:700px) {
+  [data-game="0"] .machine:not([data-scene]) .frame .reels {aspect-ratio:1.4;}
+  [data-game="0"] .deck {padding:1cqw 1cqw 1.5cqw;}
+  [data-game="0"] .deck>:is(div,.balance-key) {height:11cqw;}
+  [data-game="0"] .deck div:has(#win) {height:12cqw;}
+  [data-game="0"] .deck small {font-size:2.6cqw;}
+  [data-game="0"] .deck strong {font-size:4.55cqw;}
+  [data-game="0"] .deck #win {font-size:5.85cqw;}
+  [data-game="0"] .deck .balance-key svg {width:4.7cqw;height:4.7cqw;}
+  [data-game="0"] .deck .balance-key {padding-inline:5.65cqw 2.1cqw;}
+  [data-game="0"] .cell .mine-wild::after {font-size:3.4cqw;}
+  [data-game="0"] .machine:not([data-scene]) .engine-award::before {height:auto;width:100%;inset:50% auto auto 50%;transform:translate(-50%,-68%);}
+}
+@media (orientation:landscape) {
+  [data-game="0"] .machine:not([data-scene]) {width:min(98vw,125svh,1750px);}
+  :is([data-game="9"],[data-game="10"]) .machine {width:min(98vw,126svh,1750px);}
+}
+@media (orientation:landscape) and (max-height:530px) {
+  [data-game="0"] .machine:not([data-scene]),
+  :is([data-game="9"],[data-game="10"]) .machine {width:min(98vw,120svh);}
+}
+.mine-rank {
+  --ratio:1;
+  --enamel:linear-gradient(#fff9cd 15%,#ffce50 39%,#fff2a0 49%,#ffbb1c 53%,#ea7f00 83%);
+  position:relative;container-type:inline-size;
+}
+.mine-rank::before {
+  content:attr(data-rank);position:absolute;inset:0;
+  display:grid;place-items:center;font:1000 104cqw/.94 Georgia,serif;
+  color:transparent;background:var(--enamel);background-clip:text;-webkit-background-clip:text;
+  -webkit-text-stroke:1.4cqw #fff2d7;
+  filter:drop-shadow(0 2.6cqw #833609) drop-shadow(0 0 3cqw #fff4b770);
+  transform:translate(-4%,-3%);
+}
+.mine-rank::after {
+  position:absolute;content:"";width:24%;height:22%;top:42%;right:3%;
+  clip-path:polygon(21% 0,76% 0,100% 35%,50% 100%,0 35%);
+  background:conic-gradient(from 18deg at 50% 35%,#fff,#fc5,#ffe894,#ae5805,#fff9c8,#ed8806,#fff);
+}
+.mine-rank[data-rank=K] {--enamel:linear-gradient(#fff9d1 11%,#ffc356 36%,#fff684 44%,#ffa70a 51%,#e54209 87%);}
+.mine-rank[data-rank=K]::before {transform:translate(2%,6%);}
+.mine-rank[data-rank=K]::after {top:6%;left:10%;width:29%;height:20%;}
+.mine-rank[data-rank=A] {--enamel:linear-gradient(#ffdfed 16%,#ff69c3 42%,#ffbbf3 49%,#fa439d 55%,#cb1e56 84%);}
+.mine-rank[data-rank=A]::before {transform:translateY(2%);}
+.mine-rank[data-rank=A]::after {
+  top:54%;left:38%;height:24%;width:26%;
+  background:conic-gradient(from 11deg at 50% 35%,white,#95fc57,#79d223,#31ff16,#075d00,#3d9009,#ceff69,white);
+}
+
+/* 福寿玉盘。金饰档位与集币罐只占上屏，赠局选择和翻牌在转轴内展开。 */
+.jade-scene .disc-title,.jade-scene .disc-title:lang(zh) {
+  top:24%;left:2%;width:24%;font-size:3.45cqw;transform:translateY(-50%);
+}
+.jade-scene .disc-score {inset:11% 25% 11% 28%;}
+.jade-scene .disc-score strong {font-size:min(7.2cqw,calc(56cqw / var(--digits)));}
+.jade-scene [data-act=jade-gold] {
+  position:absolute;left:2%;width:24%;top:43%;height:47%;
+  display:flex;flex-direction:column;gap:.2cqw;border:.24cqw solid transparent;border-radius:1.4cqw;
+  background:linear-gradient(#b65015,#822413 45%,#451320 50%,#601327) padding-box,var(--rail) border-box;
+  box-shadow:inset 0 .2cqw .2cqw #ffffaf65,0 .32cqw .4cqw #2e1709ba;
+}
+.jade-scene [data-act=jade-gold] b {font:900 2.2cqw/1 system-ui;color:#fff1ba;text-shadow:0 .1em .1em #61070b;}
+.jade-scene [data-act=jade-gold] em {display:inline-block;font:900 1.2em/1 Arial;margin-left:.5em;}
+.jade-scene [data-act=jade-gold]:disabled em {display:none;}
+[data-act=jade-gold]>span {display:flex;align-items:center;justify-content:center;gap:.29cqw;}
+[data-act=jade-gold] i {display:grid;place-items:center;width:4.1cqw;aspect-ratio:1;opacity:.48;filter:grayscale(.9);}
+[data-act=jade-gold] i.enabled {opacity:1;filter:drop-shadow(0 0 .22cqw #ffbf47);}
+[data-act=jade-gold] .symbol {height:auto;width:100%;background-repeat:no-repeat;}
+.jade-pot {
+  position:absolute;right:1%;height:94%;aspect-ratio:300/260;bottom:2%;
+  filter:drop-shadow(.24cqw .34cqw .18cqw #2519158f);
+}
+.jade-pot img {position:absolute;width:100%;inset:0 auto auto 0;}
+.jade-pot img.jade-lid {top:-5%;transition:transform .45s cubic-bezier(.24,.15,.3,1.52);transform-origin:left bottom;transform:rotate(-16deg);opacity:0;}
+.jade-pot.shut img.jade-lid {opacity:1;transform:rotate(0);}
+.jade-pot span {
+  position:absolute;left:50%;top:67%;transform:translate(-50%,-50%);color:#ffec86;
+  font:900 6cqw/1 Georgia,"Songti SC",serif;text-shadow:0 .06em #8c3203,0 0 .25em #f83;
+}
+.jade-pot i,.jade-flight {
+  position:absolute;display:block;border-radius:50%;aspect-ratio:1;width:16%;
+  background:radial-gradient(circle at 38% 19%,#fffde0,transparent 42%),
+    radial-gradient(circle,#ffcb2a 44%,#da7f05 46%,#ffe956 54%,#ffda38 63%,#ae4707 69%,transparent 70%);
+  transform:rotate(var(--tilt,0deg)) scaleY(.63);
+  box-shadow:0 .25cqw #bd5907;
+}
+.jade-pot.shut i {opacity:0;}
+.jade-flight {position:fixed;pointer-events:none;width:clamp(16px,4vmin,55px);margin:-2vmin;z-index:8;}
+.jade-tiers {
+  position:absolute;inset:8% 25% 8% 28%;display:grid;grid-template-columns:1fr 1fr;
+  gap:.45cqw;line-height:1;text-align:center;
+}
+.jade-tier {
+  border:.2cqw solid transparent;border-radius:1.2cqw;
+  display:flex;flex-direction:column;justify-content:center;
+  font:950 1.74cqw/1.15 system-ui;color:#fff5b2;text-shadow:0 .08em .1em #35152e;
+}
+.jade-tier b {font-size:1.62em;color:#fff9d8;}
+.tier-0 {--tone:#037c8c;}
+.tier-1 {--tone:#1343af;}
+.tier-2 {--tone:#8037cc;}
+.tier-3 {--tone:#c8182c;}
+.jade-tier,.jade-picks button:disabled span {
+  background:linear-gradient(#ffffff25,#0003),var(--tone);
+  border-color:#ffc953;
+}
+.frame .cell.gilded {background:radial-gradient(#ffce4685,#fcac1025 54%,#ffd44a17);box-shadow:inset 0 0 0 .23cqw #ffdc63;}
+.frame .gilded .symbol {filter:drop-shadow(0 0 .28cqw #ffff9f) drop-shadow(0 0 .62cqw #ff9d05);}
+.jade-boost {
+  position:absolute;right:5%;top:6%;padding:.05em .15em;border-radius:.4cqw;color:#56240c;
+  font:950 1.9cqw/1.16 Arial,sans-serif;background:linear-gradient(#fffeb4,#ffb212);box-shadow:0 .08em .18em #371400;
+}
+.disc-face.disc-goldWild {--edge:#8b1300;--spark:#fff7b6;--colour:#ffb522;}
+.disc-face.disc-goldWild b {font-size:38cqw;}
+.disc-face.disc-goldWild::after {animation:disc-light 1.6s ease-in-out infinite;}
+.jade-decision {
+  position:absolute;inset:.7cqw 1cqw;z-index:6;
+  display:flex;gap:2.4cqw;padding:2.2cqw 4.2cqw;justify-content:center;
+  background:radial-gradient(ellipse at 50% -80%,#1cb9a9c4,transparent 74%),
+    linear-gradient(#091939eb,#160d2cf5);
+  box-shadow:inset 0 0 1.4cqw #020413;
+  animation:jade-open .36s ease-out;
+}
+@keyframes jade-open {from {opacity:0;transform:translateY(3%)} to {opacity:1;transform:none}}
+.jade-choices button {
+  display:flex;flex-direction:column;gap:.4cqw;
+  width:31%;border:.42cqw solid transparent;border-radius:2cqw;
+  text-shadow:0 .08em .16em #281106;
+  background:radial-gradient(ellipse at top,#fff4,transparent 48%) padding-box,
+    linear-gradient(var(--color),#220e28) padding-box,var(--rail) border-box;
+  color:#fff7b7;box-shadow:inset 0 0 .35cqw #ffdd93,0 .53cqw .8cqw #05020a99;
+}
+.jade-choices [data-act=jade-free] {--color:#134eab;}
+.jade-choices [data-act=jade-shine] {--color:#c3401f;}
+.jade-choices [data-act=jade-lock] {--color:#008057;}
+.jade-choices .symbol {height:38%;}
+.jade-choices button>b {font:900 2.5cqw/1.18 system-ui;color:#fff8e2;}
+.jade-choices button strong {font:950 4.6cqw/1.05 Arial,sans-serif;letter-spacing:-.03em;color:#ffc754;}
+.jade-choices small {font:900 2.1cqw/1 system-ui;letter-spacing:0;}
+.jade-choices button>span:last-child {font:700 1.8cqw/1.25 system-ui;}
+.jade-picks {display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);gap:1.25cqw;}
+.jade-picks button {display:grid;place-items:center;position:relative;}
+.jade-picks button span {
+  position:absolute;inset:1%;aspect-ratio:1;margin:auto;display:grid;place-items:center;
+  border-radius:50%;border:.32cqw solid #ffcc70;
+  background:radial-gradient(circle at 44% 38%,#206160 12%,#014945 45%,#2ccc9c 57%,#004e40 66%);
+  color:#ffe188;font:900 5cqw/1 Arial,sans-serif;
+  box-shadow:inset 0 .3cqw 1cqw #fffcbb94,0 .35cqw #7d3d0c,0 .5cqw .95cqw #0009;
+  text-shadow:0 .1em .12em #311;
+}
+.jade-picks button:disabled span {font-size:2.24cqw;color:#fff1b0;}
+.jade-picks button:disabled .matched {animation:jade-match .5s ease-in-out infinite alternate;}
+@keyframes jade-match {to{transform:scale(1.13);filter:brightness(1.2) drop-shadow(0 0 .7cqw #ffcf4c)}}
+@media(max-width:700px) and (orientation:portrait) {
+  .jade-scene .disc-title,.jade-scene .disc-title:lang(zh) {top:15%;width:31%;font-size:5.1cqw;}
+  .jade-scene [data-act=jade-gold] {top:33%;height:55%;width:31%;gap:1.2cqw;}
+  .jade-scene [data-act=jade-gold] b {font-size:3.8cqw;}
+  [data-act=jade-gold] i {width:5.35cqw;}
+  .jade-scene .disc-score {inset:12% 24% 12% 35%;font-size:3.7cqw;gap:.9cqw;}
+  .jade-scene .disc-score strong {font-size:min(7.7cqw,calc(54cqw / var(--digits)));}
+  .jade-scene .disc-score small {font-size:2.55cqw;}
+  .jade-pot {height:auto;width:23%;bottom:25%;}
+  .jade-tiers {inset:8% 24% 8% 35%;}
+  .jade-tier {font-size:2.7cqw;}
+  .jade-tier b {font-size:1.23em;}
+  .jade-choices {flex-direction:column;gap:2cqw;padding:4cqw;}
+  .jade-choices button {
+    width:100%;height:30%;display:grid;grid-template-columns:24% 43% 32%;grid-template-rows:1fr 1fr;
+    gap:0 .44cqw;justify-items:center;
+  }
+  .jade-choices .symbol {grid-column:1;grid-row:1/3;width:72%;height:auto;}
+  .jade-choices button>b {font-size:4.5cqw;align-self:end;}
+  .jade-choices button strong {font-size:7.6cqw;grid-column:3;grid-row:1/3;}
+  .jade-choices small {font-size:3.5cqw;}
+  .jade-choices button>span:last-child {font-size:3.2cqw;align-self:start;grid-column:2;}
+  .jade-picks {grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:2cqw;}
+  .jade-picks button span {font-size:7cqw;border-width:.6cqw;}
+  .jade-picks button:disabled span {font-size:3.7cqw;}
+  .jade-boost {font-size:3.2cqw;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .jade-picks button:disabled .matched,.jade-decision,.disc-face.disc-goldWild::after {animation:none;}
+}
