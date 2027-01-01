@@ -30,7 +30,7 @@ function check_actions() {
     /bin/zsh -n "$workspace/site.zsh"
     /bin/bash -n "$workspace/advance.sh"
     mkdir -p "$sample/部署" "$sample/$runtime"
-    cp -R "$product/部署/MacOS" "$sample/部署/"
+    cp -R "$product/部署/MacOS／GitHubPages" "$sample/部署/"
     cp -R "$product/$runtime/." "$sample/$runtime/"
     git init -q --bare "$origin"
     cd "$fixture"
@@ -52,7 +52,7 @@ function check_actions() {
     stage_actions main
     advance_actions
     [[ "$(git -C "$origin" rev-parse gh-pages)" == "$base" ]]
-    local rollback="$sample/部署/MacOS/【MacOS】撤回GitHubPages.command/【MacOS】撤回GitHubPages.command"
+    local rollback="$sample/部署/MacOS／GitHubPages/【MacOS】撤回GitHubPages.command/【MacOS】撤回GitHubPages.command"
     /bin/zsh "$rollback" --withdraw --remote "$origin"
     stage_actions gh-pages
     advance_actions
@@ -130,13 +130,13 @@ function main() {
     trap '[[ -d "$workspace" && "${workspace:t}" == JobsSlotsCheck.???????? ]] && /usr/bin/find "$workspace" -depth -delete' EXIT
     local copy="$workspace/.测试 产品" remote="$workspace/site.git" other="$workspace/other" before item
     local -a previews
-    local deploy="$copy/部署/MacOS/【MacOS】部署GitHubPages.command/【MacOS】部署GitHubPages.command"
-    local quick="$copy/部署/MacOS/【MacOS】快捷入口.command"
-    local withdraw="$copy/部署/MacOS/【MacOS】撤回GitHubPages.command/【MacOS】撤回GitHubPages.command"
+    local deploy="$copy/部署/MacOS／GitHubPages/【MacOS】部署GitHubPages.command/【MacOS】部署GitHubPages.command"
+    local quick="$copy/部署/MacOS／GitHubPages/【MacOS】快捷入口.command"
+    local withdraw="$copy/部署/MacOS／GitHubPages/【MacOS】撤回GitHubPages.command/【MacOS】撤回GitHubPages.command"
     unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR
     export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_ALLOW_PROTOCOL=file
     mkdir -p "$copy/部署" "$copy/$runtime"
-    cp -R "$product/部署/MacOS" "$copy/部署/"
+    cp -R "$product/部署/MacOS／GitHubPages" "$copy/部署/"
     cp -R "$product/$runtime/." "$copy/$runtime/"
     cd "$workspace"
     git init -q "$copy"
@@ -154,6 +154,8 @@ function main() {
     (( ${#previews} == 1 ))
     local preview="$previews[1]"
     [[ ! -e "$preview/构建" && ! -e "$preview/.git" ]]
+    [[ -s "$preview/Assets/CoinBucket.mp3" && -s "$preview/Assets/SteamWhistle.mp3" ]]
+    [[ $(find "$preview" -type f | wc -l) -eq 60 ]]
     "${publish_cmd[@]}"
     before=$(git -C "$remote" rev-parse gh-pages)
     git -C "$remote" show gh-pages:slots/index.html | cmp - "$copy/$runtime/index.html"

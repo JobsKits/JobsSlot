@@ -19,7 +19,7 @@
 
 > 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[撤回入口](./【MacOS】撤回GitHubPages.command) 与[部署入口](../【MacOS】部署GitHubPages.command/README.md)共用 `部署/MacOS/` 内的归属检查。请一起保留这两个同级目录。运行需要 MacOS 自带的 zsh 和 Git、Git 作者配置及发布分支写权限。
+[撤回入口](./【MacOS】撤回GitHubPages.command) 与[部署入口](../【MacOS】部署GitHubPages.command/README.md)共用 `部署/MacOS／GitHubPages/` 内的归属检查。请一起保留这两个同级目录。运行需要 MacOS 自带的 zsh 和 Git、Git 作者配置及发布分支写权限。
 
 ## 一、<span id="run">下线与恢复</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

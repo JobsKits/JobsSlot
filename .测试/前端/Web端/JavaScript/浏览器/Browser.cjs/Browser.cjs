@@ -12,6 +12,7 @@ const lobby = '00 游戏大厅.html';
 const names = ['金矿快车', '都会大亨', '三彩聚宝', '秦皇秘藏', '月下花灯', '竹林寻宝', '笑佛迎福', '霓虹闯关', '月影狼谷', '雷鸣金锣', '福寿玉盘'];
 const allIds = names.map((_, id) => id);
 const ids = allIds.slice(0,8);
+const hoofIds = [2,3,4,5,6,9,10];
 const filenames = names.map((name, id) => String(id + 1).padStart(2,'0') + ' ' + name + '.html');
 // 由符号编号计算所在权重区间，只在测试浏览器里指定抽样字节。
 function tickets(id, codes, free = false) {
@@ -141,7 +142,7 @@ async function checkMobileAudio(browser) {
       document.dispatchEvent(new Event('visibilitychange'));
     }, visible);
     const url = pathToFileURL(resolve(web, 'index.html')).href;
-    const ready = ['Fanfare.mp3', 'Fanfare.mp3', 'Laugh.mp3', 'March.mp3'];
+    const ready = ['CoinBucket.mp3', 'Fanfare.mp3', 'Fanfare.mp3', 'Laugh.mp3', 'March.mp3', 'SteamWhistle.mp3'];
     await page.goto(url + '#game-0');
     await show(false);
     await show(true);
@@ -149,18 +150,21 @@ async function checkMobileAudio(browser) {
     await tap('stake-20');
     assert.deepEqual(await probe(), {session: 'playback', ready, active: 0, started: 0});
 
-    // 在手势之外依次触发四个声音，不能用预热时调用过 play 代替真正起播。
-    for (const [index, cue] of ['loop', 'laugh', 'march', 'rail-win'].entries()) {
+    // 在手势之外依次触发六个声音，不能用预热时调用过 play 代替真正起播。
+    for (const [index, cue] of ['loop', 'laugh', 'march', 'rail-win', 'coin-bucket', 'steam-whistle'].entries()) {
       await page.evaluate(name => {
         SlotFX.music(false);
         SlotFX.silenceCues();
         if (name === 'loop') SlotFX.music(true);
+        else if (name === 'coin-bucket' || name === 'steam-whistle') {
+          SlotFX.reelBed([1120,1520,1920,2320,2720].map(end => ({end})),0,name === 'steam-whistle');
+        }
         else SlotFX.payout(name === 'march', name === 'laugh', name === 'rail-win');
       }, cue);
       await page.waitForFunction(count => window.audioProbe().started === count, index + 1);
     }
     await show(false);
-    assert.deepEqual(await probe(), {session: 'auto', ready, active: 0, started: 4});
+    assert.deepEqual(await probe(), {session: 'auto', ready, active: 0, started: ready.length});
     // 挂起按键音使用的真实上下文，核对回到前台时音频时钟恢复。
     await page.evaluate(() => window.fxContext.suspend());
     await show(true);
@@ -177,13 +181,86 @@ async function checkMobileAudio(browser) {
     await page.goto(url + '?no-session#game-0');
     assert.equal(await page.locator('[data-act=audio]').getAttribute('aria-pressed'), 'false');
     await tap('audio');
-    assert.deepEqual((await probe()).ready, ready.slice(0, 3));
+    assert.deepEqual((await probe()).ready, ready.filter(name => name !== 'March.mp3'));
     await tap('stake-20');
     assert.deepEqual((await probe()).ready, ready);
     await page.evaluate(() => { SlotFX.payout(true, false); });
     await page.waitForFunction(() => window.audioProbe().started === 1);
     assert.deepEqual(errors, []);
     console.log('通过 触控音频解锁、后台恢复、静音存档和拒播重试');
+  } finally {
+    await page.close();
+  }
+}
+
+// 逐台点按真实旋转键，检查音轨在五次停轴处的瞬态，并走完列车入场与首次锁格。
+async function checkReelAudio(browser) {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.setDefaultTimeout(9000);
+  try {
+    await page.addInitScript(() => {
+      const start = AudioBufferSourceNode.prototype.start;
+      const stop = AudioBufferSourceNode.prototype.stop;
+      localStorage.clear();
+      window.reelProbe = {stops:[], media:[], entry:false, halted:false};
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        const clip = this.buffer;
+        const ms = Math.round(clip.duration*1000);
+        if (ms === 4380) reelProbe.entry = true;
+        if (ms === 2840 || ms === 2900) {
+          const data = clip.getChannelData(0);
+          const frame = at => Math.round(at*clip.sampleRate/1000);
+          const peak = (a,b) => data.subarray(frame(a),frame(b)).reduce((max,v) => Math.max(max,Math.abs(v)),0);
+          reelProbe.stops = [1120,1520,1920,2320,2720].map(at => [peak(at-10,at),peak(at,at+14)]);
+        }
+        return start.apply(this,args);
+      };
+      AudioBufferSourceNode.prototype.stop = function (...args) {
+        if (Math.round(this.buffer?.duration*1000) === 4380) reelProbe.halted = true;
+        return stop.apply(this,args);
+      };
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function (...args) {
+        if (this.dataset.cue) this.addEventListener('playing', () => {
+          if (!this.paused && !this.loop) reelProbe.media.push(this.dataset.cue);
+        }, {once:true});
+        return play.apply(this,args);
+      };
+    });
+    const spin = () => page.locator('[data-act=spin]').click();
+    for (const id of allIds) {
+      await page.goto(pathToFileURL(resolve(web,'index.html')).href + '?test=' + id + '#game-' + id);
+      if (id === 0) {
+        await page.evaluate(draws => {
+          crypto.getRandomValues = array => {
+            array.fill(99);
+            array.set(draws.shift());
+            return array;
+          };
+        }, [tickets(0,fiveLocked),drop(0)]);
+      }
+      await spin();
+      await page.waitForFunction(() => reelProbe.stops.length === 5);
+      const {stops,media} = await page.evaluate(() => reelProbe);
+      stops.forEach(([before,peak],x) => {
+        const expected = hoofIds.includes(id) ? peak > .4 : peak > .04 && peak < .25;
+        assert.ok(before < .03 && expected,names[id] + '第 ' + (x+1) + ' 列音色或落点异常 ' + [before,peak]);
+      });
+      if (id !== 0) {
+        assert.deepEqual(media,[],names[id]);
+        continue;
+      }
+      await page.waitForFunction(() => reelProbe.entry);
+      assert.deepEqual(await page.evaluate(() => reelProbe.media),['coin-bucket']);
+      await spin();
+      await page.waitForFunction(() => reelProbe.media.includes('steam-whistle'));
+      assert.ok(await page.evaluate(() => reelProbe.halted),'锁格起转未停止入场汽笛');
+      assert.deepEqual(await page.evaluate(() => reelProbe.media),['coin-bucket','steam-whistle']);
+    }
+    assert.deepEqual(errors,[]);
+    console.log('通过 十一台主题音色、五次停轴与列车金币桶、入场和锁格汽笛衔接');
   } finally {
     await page.close();
   }
@@ -742,7 +819,11 @@ async function check(browser, { file, preview, touch }) {
       assert.equal(effects.includes('.celebration'), !remaining, label);
       assert.ok(clips.includes(touch ? 420 : 1180), label + '缺少起转声');
       const rollTime = id === 3 && !touch ? (remaining ? 3620 : 4120) : 2720;
-      await assertHooves(label,rollTime);
+      if (hoofIds.includes(id)) await assertHooves(label,rollTime);
+      else {
+        assert.ok(!clips.includes(rollTime+120),label + '不应有马蹄声');
+        if (id === 0) await assertCue('steam-whistle');
+      }
       // 常速停轴音与普通结算音都是 580 毫秒，另计一次结算声。
       const stops = clips.filter(n => n === (touch ? 280 : 580));
       assert.equal(stops.length, touch || clips.includes(1200) ? 5 : 6, label + '逐列停转声次数有误');
@@ -1292,7 +1373,12 @@ async function check(browser, { file, preview, touch }) {
       await restore(saved);
       await assertLocked(saved.log[0].hold);
       const result = await spin(drop(0));
-      await assertHooves('列车锁格最后一转',2720,.68);
+      await assertCue('steam-whistle');
+      assert.ok(await page.evaluate(() => {
+        const horn = window.cues.get('steam-whistle');
+        return horn.duration / horn.playbackRate < 2.72*.68 && horn.ended &&
+          !window.cues.has('coin-bucket') && !window.played.some(s => Math.abs(s-3.6)<.01 || Math.abs(s-1.9696)<.01);
+      }),'列车锁格末转应仅鸣一次双汽笛，并在末轴前收尾');
       const total = saved === rail ? 3000 : 3750;
       assert.equal(result.log[0].hold.total, 1750);
       assert.equal(result.balance, saved.balance + 1750);
@@ -1626,6 +1712,7 @@ async function main() {
   try {
     console.log('Chrome', browser.version());
     await checkMobileAudio(browser);
+    await checkReelAudio(browser);
     const errors = [];
     // 便携文件内嵌多张图集，批量验收时限制解码并发。
     for (let i = 0; i < entries.length; i += 4) {

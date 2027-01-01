@@ -29,6 +29,8 @@ const embedded = [
   "window.slotMusic = 'data:audio/mpeg;base64," + audio('Fanfare') + "';",
   "window.slotMarch = 'data:audio/mpeg;base64," + audio('March') + "';",
   "window.slotLaugh = 'data:audio/mpeg;base64," + audio('Laugh') + "';",
+  "window.slotCoinBucket = 'data:audio/mpeg;base64," + audio('CoinBucket') + "';",
+  "window.slotSteamWhistle = 'data:audio/mpeg;base64," + audio('SteamWhistle') + "';",
   'window.slotAssets = Object.create(null);',
   'for (const [key, value] of Object.entries(' + JSON.stringify(images) + ')) {',
   '  const bytes = Uint8Array.from(atob(value), c => c.charCodeAt(0));',

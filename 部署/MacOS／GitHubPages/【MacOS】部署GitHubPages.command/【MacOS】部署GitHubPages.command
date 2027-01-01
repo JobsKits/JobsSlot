@@ -569,7 +569,7 @@ function stage_site() {
     # 动态加载的图集、配乐与直达入口没有全部写在 HTML 里，逐项列入公开清单。
     sources=("$source_dir/index.html" "$source_dir"/{Cabinet,Lobby,Bonus,Stage,CabinetScenes,Moon,Discs,Features}.css
         "$source_dir"/{Engine,Features,Moon,Discs,ExtraView,CabinetScenes,Effects,Artwork,Lobby,Bonus,Stage,Game}.js
-        "$source_dir"/Assets/{Fanfare,Laugh,March}.mp3)
+        "$source_dir"/Assets/{CoinBucket,Fanfare,Laugh,March,SteamWhistle}.mp3)
     images=(Bowls City EastA EastB EmperorStage Icons Icons0 ImperialTiles MineTiles MoonDuo More
             Prospector Qin Rail Ranks Signs Signs2 Silver Titles Titles2 Train West)
     for item in "${images[@]}"; do sources+=("$source_dir/Assets/$item.webp"); done

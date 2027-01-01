@@ -35,7 +35,7 @@
 
 ## 二、<span id="scope">发布范围与恢复</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-1. 按脚本位置读取 `项目代码/前端/Web端/JavaScript/`，仅收集 `stage_site` 的 58 项公开文件。包括首页、12 个脚本、8 个样式、22 张图片、3 个音频和 12 个合集入口。新增资源时同步清单。缺件、空文件、软链接或未取回的 LFS 媒体指针均会阻止发布。手工运行会读取当前磁盘上未提交的改动，请先确认可公开。开发工具、指南、测试和手机安装包不上传。
+1. 按脚本位置读取 `项目代码/前端/Web端/JavaScript/`，仅收集 `stage_site` 的 60 项公开文件。包括首页、12 个脚本、8 个样式、22 张图片、5 个音频和 12 个合集入口。新增资源时同步清单。缺件、空文件、软链接或未取回的 LFS 媒体指针均会阻止发布。手工运行会读取当前磁盘上未提交的改动，请先确认可公开。开发工具、指南、测试和手机安装包不上传。
 2. 在临时仓库只取 `gh-pages` 分支，比较 `slots/.jobs-slots-v1` 及其余文件的内容树。遇到无标识的同名目录、手工改动或远端并发更新会停止。内容相同跳过提交，更新使用普通快进推送。新空站另建根 `index.html` 跳转大厅，并用空 `.nojekyll` 关闭站点生成器。非空站保留站点自己的根页面和构建方式。
 3. 按[自动发布配置](../../README.md#automatic)将来源设为 GitHub Actions 时，手工推送分支后还要在「角子机 Pages」选择 `main` 分支和 `gh-pages` 内容同步整站。若只沿用旧的分支发布方式，仍选 Deploy from a branch → `gh-pages` → `/(root)`。详见[官方发布源说明](https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 4. 脚本核对远端提交，显示默认域名下的预计入口。实际网址以 Pages 设置及自定义域名为准。打开 `/slots/` 和独立机台验证加载、返回与声音。需要下线时用[撤回脚本](../【MacOS】撤回GitHubPages.command/README.md)，修复后可重新发布。

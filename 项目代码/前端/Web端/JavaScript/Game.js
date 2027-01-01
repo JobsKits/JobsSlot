@@ -288,7 +288,6 @@
     }
     stopLineReplay?.();
     bonus.cancel();
-    fx.haltTrain();
     fx.silenceCues();
     document.body.classList.remove('laughing');
     if (panel.open) panel.close();
@@ -666,7 +665,7 @@
   // 宫门最后两列拉开停轴间隔。末次赠局的尾轴再多留半秒，与抽取结果无关。
   const stopTime = index => 1120 + index * 400;
   const travel = index => 14 + index * 7;
-  function reelCycle(lastChance = false, suspense = 0) {
+  function reelCycle(lastChance = false, suspense = 0, freeSpin = false) {
     const speed = lastChance ? .68 : 1;
     const reduced = reduce.matches;
     const columns = Array.from({length:5}, (_,x) => {
@@ -676,7 +675,7 @@
         settle:end-90*speed, end, extra};
     });
     // 等五条带都装好再同时启动音轨和停轴计时，装填图案的耗时不计入步距。
-    const start = Promise.resolve().then(() => fx.reelBed(columns));
+    const start = Promise.resolve().then(() => fx.reelBed(columns,game.id,freeSpin));
     const land = x => start.then(() => wait(columns[x].end));
     return {speed,reduced,columns,land,end:columns[4].end};
   }
@@ -732,7 +731,7 @@
 
   // 旧币留在格内，新币下落到目标格。动画只读取已经入账的本次结果。
   async function dropCoins(reels, target, old, next, active) {
-    const cycle = reelCycle(old.left === 1);
+    const cycle = reelCycle(old.left === 1,0,true);
     const {reduced:short,speed} = cycle;
     await Promise.all(reels.map(async (reel,x) => {
       const dest = target.children[x].firstElementChild;
@@ -849,7 +848,7 @@
       cell.classList.add('mystery');
       cell.replaceChildren();
     }
-    const cycle = reelCycle(false, palace ? (lastFree ? 1400 : 900) : 0);
+    const cycle = reelCycle(false, palace ? (lastFree ? 1400 : 900) : 0, !r.cost);
     const freeStop = !r.cost ? bonus.freeWave(reels,fast,cycle.end) : null;
     await Promise.all(before.map(async (reel,i) => {
       const final = target.children[i].firstElementChild;
@@ -1182,7 +1181,10 @@
       if (!r.cost) fx.freeFinish(!!r.win, r.win >= (r.remainingStake || wager())*10);
       if (!r.id && (old ? r.hold.done : r.hold || r.freeAdded || r.win)) {
         window.SlotStage.react(true);
-        arrive(!old && (!!pending() || !!r.freeAdded));
+        // 免费局起转已鸣笛，收尾只保留列车进站画面和派奖声。
+        if (!old && (pending() || r.freeAdded)) fx.featureWhistle();
+        else if (!old && r.cost) fx.train();
+        arrive();
         if (r.hold?.tier === 'GRAND') fx.bonus(1);
       }
       else if (r.hold?.tier === 'GRAND') fx.bonus(1);
@@ -1248,9 +1250,7 @@
     }
   }
 
-  function arrive(feature) {
-    if (feature) fx.featureWhistle();
-    else fx.train();
+  function arrive() {
     if (reduce.matches) return;
     const track = $('.track');
     track.innerHTML = '<div class="express"></div>';

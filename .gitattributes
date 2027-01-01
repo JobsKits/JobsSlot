@@ -1,9 +1,9 @@
 # jobs-markdown-toc:start
 "/.jobs-markdown-toc/README.md" filter=jobs-markdown-toc
 "/README.md" filter=jobs-markdown-toc
-"/\351\203\250\347\275\262/MacOS/README.md" filter=jobs-markdown-toc
-"/\351\203\250\347\275\262/MacOS/\343\200\220MacOS\343\200\221\346\222\244\345\233\236GitHubPages.command/README.md" filter=jobs-markdown-toc
-"/\351\203\250\347\275\262/MacOS/\343\200\220MacOS\343\200\221\351\203\250\347\275\262GitHubPages.command/README.md" filter=jobs-markdown-toc
+"/\351\203\250\347\275\262/MacOS\357\274\217GitHubPages/README.md" filter=jobs-markdown-toc
+"/\351\203\250\347\275\262/MacOS\357\274\217GitHubPages/\343\200\220MacOS\343\200\221\346\222\244\345\233\236GitHubPages.command/README.md" filter=jobs-markdown-toc
+"/\351\203\250\347\275\262/MacOS\357\274\217GitHubPages/\343\200\220MacOS\343\200\221\351\203\250\347\275\262GitHubPages.command/README.md" filter=jobs-markdown-toc
 "/\351\203\250\347\275\262/README.md" filter=jobs-markdown-toc
 "/\351\241\271\347\233\256\344\273\243\347\240\201/README.md" filter=jobs-markdown-toc
 "/\351\241\271\347\233\256\344\273\243\347\240\201/\345\211\215\347\253\257/Web\347\253\257/JavaScript/\346\236\204\345\273\272/Build.cjs/README.md" filter=jobs-markdown-toc
@@ -23,4 +23,18 @@
 "/.测试/前端/移动端/鸿蒙/Harmony.cjs/README.md" filter=jobs-markdown-toc
 "/.测试/部署/【MacOS】验证GitHubPages.zsh/README.md" filter=jobs-markdown-toc
 "/.接入示例/README.md" filter=jobs-markdown-toc
+"/部署/WindowsOS／GitHubPages/README.md" filter=jobs-markdown-toc
+"/部署/WindowsOS／GitHubPages/【WindowsOS】部署GitHubPages.ps1/README.md" filter=jobs-markdown-toc
+"/部署/WindowsOS／GitHubPages/【WindowsOS】撤回GitHubPages.ps1/README.md" filter=jobs-markdown-toc
+"/.测试/部署/【WindowsOS】验证GitHubPages.ps1/README.md" filter=jobs-markdown-toc
 # jobs-markdown-toc:end
+
+# Windows 双击入口与 PowerShell 5.1 按 CRLF 检出。两端发布的网页保持同一字节序列。
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.command text eol=lf
+*.zsh text eol=lf
+"/项目代码/前端/Web端/JavaScript/*.js" text eol=lf
+"/项目代码/前端/Web端/JavaScript/*.css" text eol=lf
+"/项目代码/前端/Web端/JavaScript/index.html" text eol=lf
+"/项目代码/前端/Web端/JavaScript/游戏合集/*.html" text eol=lf

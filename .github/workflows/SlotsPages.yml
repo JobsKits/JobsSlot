@@ -18,6 +18,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 本地手动入口单独验证，只访问临时裸仓库，不授予部署权限。
+  windows-check:
+    if: github.event_name == 'push' && !github.event.deleted
+    runs-on: windows-2025
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            项目代码/前端/Web端/JavaScript
+            部署/WindowsOS／GitHubPages
+            .测试/部署/【WindowsOS】验证GitHubPages.ps1
+
+      - name: 用 cmd.exe 和 Windows PowerShell 验证本地发布与撤回
+        shell: powershell
+        run: |
+          & './.测试/部署/【WindowsOS】验证GitHubPages.ps1/【WindowsOS】验证GitHubPages.ps1'
+
   build:
     if: github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' && !github.event.deleted
     runs-on: ubuntu-24.04
@@ -55,7 +76,7 @@ jobs:
         with:
           sparse-checkout: |
             项目代码/前端/Web端/JavaScript
-            部署/MacOS
+            部署/MacOS／GitHubPages
 
       - name: 从独立仓库组装完整静态站点
         id: site
@@ -82,7 +103,7 @@ jobs:
           if [[ "$SOURCE" == main ]]; then
             git config --local user.name 'github-actions[bot]'
             git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            /bin/zsh '部署/MacOS/【MacOS】部署GitHubPages.command/【MacOS】部署GitHubPages.command' --publish --remote "$staging"
+            /bin/zsh '部署/MacOS／GitHubPages/【MacOS】部署GitHubPages.command/【MacOS】部署GitHubPages.command' --publish --remote "$staging"
           elif [[ "$SOURCE" != gh-pages || -z "$before" ]]; then
             echo '::error::请先从 main 发布一次，当前没有可同步的 gh-pages。'
             exit 1

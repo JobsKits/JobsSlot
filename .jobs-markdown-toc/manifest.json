@@ -2,9 +2,9 @@
   "version": 1,
   "files": [
     "README.md",
-    "部署/MacOS/README.md",
-    "部署/MacOS/【MacOS】撤回GitHubPages.command/README.md",
-    "部署/MacOS/【MacOS】部署GitHubPages.command/README.md",
+    "部署/MacOS／GitHubPages/README.md",
+    "部署/MacOS／GitHubPages/【MacOS】撤回GitHubPages.command/README.md",
+    "部署/MacOS／GitHubPages/【MacOS】部署GitHubPages.command/README.md",
     "部署/README.md",
     "项目代码/README.md",
     "项目代码/前端/Web端/JavaScript/构建/Build.cjs/README.md",
@@ -24,7 +24,11 @@
     ".测试/前端/移动端/iOS/【MacOS】验证iOS.zsh/README.md",
     ".测试/前端/移动端/鸿蒙/Harmony.cjs/README.md",
     ".测试/部署/【MacOS】验证GitHubPages.zsh/README.md",
-    ".接入示例/README.md"
+    ".接入示例/README.md",
+    "部署/WindowsOS／GitHubPages/README.md",
+    "部署/WindowsOS／GitHubPages/【WindowsOS】部署GitHubPages.ps1/README.md",
+    "部署/WindowsOS／GitHubPages/【WindowsOS】撤回GitHubPages.ps1/README.md",
+    ".测试/部署/【WindowsOS】验证GitHubPages.ps1/README.md"
   ],
   "countOnly": []
 }
