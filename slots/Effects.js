@@ -5,8 +5,10 @@
   let context;
   let enabled = false;
   let trainSource;
-  let hoofSource;
-  let hoofFrame;
+  let reelSource;
+  let reelFrame;
+  let coinBucket;
+  let steamWhistle;
   let fanfare;
   let march;
   let railWin;
@@ -50,7 +52,9 @@
     railWin ??= new Audio(window.slotMusic || 'Assets/Fanfare.mp3');
     march ??= new Audio(window.slotMarch || 'Assets/March.mp3');
     laugh ??= new Audio(window.slotLaugh || 'Assets/Laugh.mp3');
-    for (const clip of [fanfare,railWin,march,laugh]) {
+    coinBucket ??= new Audio(window.slotCoinBucket || 'Assets/CoinBucket.mp3');
+    steamWhistle ??= new Audio(window.slotSteamWhistle || 'Assets/SteamWhistle.mp3');
+    for (const clip of [fanfare,railWin,march,laugh,coinBucket,steamWhistle]) {
       if (prepared.has(clip) || !clip.paused) continue;
       prepared.add(clip);
       playMedia(clip,true);
@@ -58,7 +62,8 @@
   }
 
   function silenceCues() {
-    stopHooves();
+    stopReels();
+    haltTrain();
     for (const clip of [march,laugh,railWin]) {
       if (clip && !clip.paused) clip.pause();
     }
@@ -135,7 +140,6 @@
       mediaSession(false);
       music(false);
       silenceCues();
-      haltTrain();
       for (const sound of playing) sound.stop();
       playing.clear();
       return;
@@ -184,7 +188,7 @@
       sound.onended = () => {
         playing.delete(sound);
         if (trainSource === sound) trainSource = null;
-        if (hoofSource === sound) hoofSource = null;
+        if (reelSource === sound) reelSource = null;
       };
       if (offset) sound.start(0,offset);
       else sound.start();
@@ -285,25 +289,37 @@
     },railRate);
   }
 
-  function stopHooves() {
-    if (hoofFrame != null) {
-      cancelAnimationFrame(hoofFrame);
-      hoofFrame = null;
+  function stopReels() {
+    if (coinBucket && !coinBucket.paused) coinBucket.pause();
+    if (steamWhistle && !steamWhistle.paused) steamWhistle.pause();
+    if (reelFrame != null) {
+      cancelAnimationFrame(reelFrame);
+      reelFrame = null;
     }
-    if (!hoofSource) return;
-    hoofSource.stop();
-    playing.delete(hoofSource);
-    hoofSource = null;
+    if (!reelSource) return;
+    reelSource.stop();
+    playing.delete(reelSource);
+    reelSource = null;
   }
 
-  // 输出时间戳把音频时钟和动画时钟对应起来。高延迟时跳过错过的轻蹄，
-  // 保留五个停轴重音。正常低延迟设备从头播放。
-  function reelBed(columns) {
-    stopHooves();
+  // 仅中式机台使用马蹄。新主题未指定音色时使用轻机械声。
+  const hoofThemes = new Set([2,3,4,5,6,9,10]);
+  function reelBed(columns,id,freeSpin) {
+    stopReels();
     if (!enabled || document.hidden) return;
     const origin = performance.now();
+    if (id === 0) {
+      if (freeSpin) {
+        // 锁格末转较短，两声汽笛都要在最后一列停稳前收住。
+        steamWhistle.playbackRate = Math.max(1,2400/(columns[4].end-60));
+        cue('steam-whistle',steamWhistle,.72);
+        return;
+      }
+      cue('coin-bucket',coinBucket,.82);
+    }
+    // 用输出时间戳补偿大缓冲设备，保留五个停轴重音。
     function sync() {
-      hoofFrame = null;
+      reelFrame = null;
       const stamp = context.getOutputTimestamp?.();
       const now = performance.now();
       const elapsed = (now-origin)/1000;
@@ -311,22 +327,57 @@
         now-stamp.performanceTime < 200;
       // 大缓冲设备刚解锁时可能连续几帧仍在零点。只让声音等，转轮立即起动。
       if (stamp && !ready && context.baseLatency > .04 && elapsed < .4) {
-        hoofFrame = requestAnimationFrame(sync);
+        reelFrame = requestAnimationFrame(sync);
         return;
       }
       const lead = ready ? context.currentTime-stamp.contextTime+(stamp.performanceTime-origin)/1000
         : elapsed + (context.outputLatency || 0);
       const limit = columns[0].end/1000-.08;
-      playHooves(columns,lead > .045 ? Math.min(limit,lead-.008) : 0);
+      const offset = lead > .045 ? Math.min(limit,lead-.008) : 0;
+      if (hoofThemes.has(id)) playHooves(columns,offset);
+      else playReelStops(columns,id === 0,offset);
     }
     sync();
+  }
+
+  // 金币桶只在起转时落地一次。五列依次停住时，各补一小串不等间隔的碰撞。
+  function playReelStops(columns,gold,offset) {
+    const stops = columns.map(column => column.end);
+    reelSource = playBuffer((gold ? 'gold-' : 'reel-') + stops.join('-'), () => {
+      const frame = ms => Math.round(ms*railRate/1000);
+      const clip = context.createBuffer(1,frame(stops[4]+180),railRate);
+      const data = clip.getChannelData(0);
+      function strike(ms,hz,volume) {
+        const start = frame(ms);
+        const length = frame(gold ? 110 : 75);
+        for (let i=0;i<length;i++) {
+          const t = i/railRate;
+          const metal = gold ? Math.exp(-44*t)*(wave(hz*t)+.42*wave(1.73*hz*t))
+            + .29*Math.exp(-230*t)*noise() : latch(t,hz);
+          data[start+i] += volume*metal*(1-i/length);
+        }
+      }
+      if (!gold) strike(0,860,.065);
+      stops.forEach((ms,i) => {
+        if (!gold) {
+          strike(ms,510+31*i,.085);
+          strike(ms+23,880,.032);
+          return;
+        }
+        const hz = [2130,1680,2380,1830,2040][i];
+        strike(ms,hz,.074);
+        strike(ms+[28,46,19,36,22][i],hz*1.27,.042);
+        if (i%2 === 0) strike(ms+65-i*3,hz*.85,.027);
+      });
+      return clip;
+    },offset);
   }
 
   // 蹄铁触地、蹄腔和抬蹄擦地取自六次独立拟音。只移动落点，快转也不改变音高。
   let shoes;
   function playHooves(columns,offset) {
     const stops = columns.map(col => col.end);
-    hoofSource = playBuffer('hooves-' + stops.join('-'), () => {
+    reelSource = playBuffer('hooves-' + stops.join('-'), () => {
       shoes ??= hoofPCM.map(encoded => {
         const bytes = atob(encoded);
         const samples = new Float32Array(bytes.length/2);
@@ -441,8 +492,8 @@
   }
 
   function freeFinish(won,large) {
-    // 末蹄还没落完就结算时，避开同一时刻的低频撞击。
-    const landing = !!hoofSource;
+    // 末轴还没落完就结算时，避开同一时刻的低频撞击。
+    const landing = !!reelSource;
     play('settle' + won + large + landing, large ? 1.2 : .58, t => {
       const slam = wave(t*62 + .9*(1-Math.exp(-54*t))) + .4*wave(t*122);
       const tail = won ? .37*wave(1374*t) + .23*wave(1931*t) : .15*noise();
