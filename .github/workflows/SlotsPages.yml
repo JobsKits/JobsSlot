@@ -36,8 +36,16 @@ jobs:
 
       - name: 用 cmd.exe 和 Windows PowerShell 验证本地发布与撤回
         shell: powershell
+        # 5.1 可能按系统代码页读取 Actions 的临时脚本，中文路径通过环境变量传入。
+        env:
+          PAGES_CHECK_SCRIPT: .测试/部署/【WindowsOS】验证GitHubPages.ps1/【WindowsOS】验证GitHubPages.ps1
         run: |
-          & './.测试/部署/【WindowsOS】验证GitHubPages.ps1/【WindowsOS】验证GitHubPages.ps1'
+          [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+          $entry = Join-Path $env:GITHUB_WORKSPACE $env:PAGES_CHECK_SCRIPT
+          if (-not (Test-Path -LiteralPath $entry -PathType Leaf)) {
+            throw "Missing Windows Pages test script: $entry"
+          }
+          & $entry
 
   build:
     if: github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' && !github.event.deleted

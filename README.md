@@ -142,7 +142,7 @@ flowchart TD
 | [**Node.js**](https://nodejs.org/) | 26.15.1 | 仅用于[打包](./项目代码/前端/Web端/JavaScript/构建/Build.cjs/Build.cjs)、[规则测试与模拟](./.测试/README.md) |
 | [**Playwright**](https://playwright.dev/) 的 playwright-core | 1.59.1 | 仅供[浏览器回归](./.测试/前端/Web端/JavaScript/浏览器/Browser.cjs/README.md)调用本机浏览器 |
 | [**zsh**](https://zsh.sourceforge.io/) 与 [**Git**](https://git-scm.com/) | 5.9 与 2.54.0 | [MacOS 发布与隔离回归](./.测试/部署/【MacOS】验证GitHubPages.zsh/README.md) |
-| [**PowerShell**](https://learn.microsoft.com/powershell/) | MacOS 上 7.7.1 | [Windows 入口隔离回归](./.测试/部署/【WindowsOS】验证GitHubPages.ps1/README.md)。目标为 Windows PowerShell 5.1 或 PowerShell 7，原生 5.1 与 cmd.exe 待验 |
+| [**PowerShell**](https://learn.microsoft.com/powershell/) | MacOS 上 7.7.1 | [Windows 入口隔离回归](./.测试/部署/【WindowsOS】验证GitHubPages.ps1/README.md)。目标为 Windows PowerShell 5.1 或 PowerShell 7。每次推送 main 由 [windows-check](./.github/workflows/SlotsPages.yml) 单独验证原生 5.1 与 cmd.exe |
 
 表内列出实测版本。除脚本声明的版本外，其他工具未锁定最低版本。62 项规则测试、16 组浏览器入口回归和[三台赠局的逐转检查](./.测试/前端/Web端/JavaScript/浏览器/Browser.cjs/FeatureRounds.cjs)已通过。前八台共完成[800 万个完整扣分周期的模拟](./.测试/前端/Web端/JavaScript/规则/Return.cjs/README.md#sample)。手机真机及其他浏览器见[待验事项](./.TODO/TODO.md)。[返回产品总览](../README.md#offline-slots)。
 

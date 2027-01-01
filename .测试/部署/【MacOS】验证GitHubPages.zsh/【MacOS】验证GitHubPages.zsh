@@ -23,6 +23,17 @@ function check_actions() {
         events.dig("workflow_dispatch", "inputs", "source", "options") == %w[main gh-pages]
       jobs = flow.fetch("jobs")
       abort "部署缺少构建依赖" unless jobs.dig("deploy", "needs") == "build"
+      # Actions 会把 run 写成独立的临时脚本，不能仅检查仓库里的 ps1 文件。
+      windows = jobs.fetch("windows-check").fetch("steps")
+      desktop = windows.select { |step| step["shell"] == "powershell" }
+      abort "缺少 Windows PowerShell 5.1 验证" if desktop.empty?
+      abort "Windows PowerShell 内联脚本必须保持 ASCII" unless desktop.all? { |step| step.fetch("run").ascii_only? }
+      check = desktop.find { |step| step.dig("env", "PAGES_CHECK_SCRIPT") }
+      abort "Windows 验证路径未从环境变量读取" unless check && check["run"].include?("$env:PAGES_CHECK_SCRIPT")
+      entry = check["env"]["PAGES_CHECK_SCRIPT"]
+      checkout = windows.find { |step| step["uses"].to_s.start_with?("actions/checkout@") }
+      directories = checkout.fetch("with").fetch("sparse-checkout").lines.map(&:strip)
+      abort "Windows 验证入口不在检出范围" unless directories.include?(File.dirname(entry)) && entry.end_with?(".ps1")
       steps = jobs.fetch("build").fetch("steps")
       File.write("site.zsh", steps.find { |it| it["id"] == "site" }.fetch("run"))
       File.write("advance.sh", steps.last.fetch("run"))
