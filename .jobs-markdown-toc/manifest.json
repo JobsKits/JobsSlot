@@ -9,7 +9,22 @@
     "项目代码/README.md",
     "项目代码/前端/Web端/JavaScript/构建/Build.cjs/README.md",
     "项目代码/前端/移动端/Android/README.md",
-    ".jobs-markdown-toc/README.md"
+    ".jobs-markdown-toc/README.md",
+    ".TODO/TODO.md",
+    ".测试/浏览器演练/README.md",
+    ".测试/README.md",
+    ".测试/前端/Web端/JavaScript/浏览器/Browser.cjs/README.md",
+    ".测试/前端/Web端/JavaScript/规则/Engine.test.cjs/README.md",
+    ".测试/前端/Web端/JavaScript/规则/Return.cjs/README.md",
+    ".需求/README.md",
+    ".需求/交付与运维/玩家指南/README.md",
+    ".需求/项目需求与开发评审/README.md",
+    ".测试/前端/移动端/Android/Check.cjs/README.md",
+    ".测试/前端/移动端/iOS/README.md",
+    ".测试/前端/移动端/iOS/【MacOS】验证iOS.zsh/README.md",
+    ".测试/前端/移动端/鸿蒙/Harmony.cjs/README.md",
+    ".测试/部署/【MacOS】验证GitHubPages.zsh/README.md",
+    ".接入示例/README.md"
   ],
   "countOnly": []
 }
