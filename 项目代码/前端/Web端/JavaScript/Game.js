@@ -1516,9 +1516,9 @@
     const b = event.target.closest('button[data-act]');
     if (!b || b.disabled) return;
     if (event.detail > 0) b.blur();
-    if (game.sound) {
+    if (game.sound && b.dataset.act !== 'audio') {
       fx.enable(true);
-      if (!busy && b.dataset.act !== 'audio') music();
+      if (!busy) music();
     }
     act(b.dataset.act);
   });
@@ -1568,11 +1568,15 @@
     stopAuto();
     stopLineReplay?.();
     fx.enable(false);
-    fx.music(false);
     bonus.cancel();
   });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) restoreRoute();
+    if (!event.persisted) return;
+    restoreRoute();
+    if (game.sound && !document.hidden) {
+      fx.enable(true,false);
+      music();
+    }
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
@@ -1585,10 +1589,11 @@
         paint();
       }
       bonus.cancel();
-      fx.silenceCues();
-      fx.haltTrain();
+      fx.enable(false);
+    } else if (game.sound) {
+      fx.enable(true,false);
+      music();
     }
-    music();
   });
   applyLanguage();
   visit(startRoute(), true);

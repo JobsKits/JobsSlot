@@ -86,12 +86,108 @@ function freeDraw(id, win) {
   }
   return [...tickets(id, codes, true), 0, 199];
 }
-const entries = [
+const audioOnly = process.argv.length === 3 && process.argv[2] === '--audio-only';
+const entries = audioOnly ? [] : [
   { file: resolve(root, '.测试/浏览器演练/index.html'), preview: true, touch: true },
   { file: resolve(web, 'index.html'), preview: false, touch: false },
   { file: resolve(web, '游戏合集', lobby), preview: false, touch: false },
   ...process.argv.slice(2).map(file => ({ file: resolve(file), preview: false, touch: basename(file) !== lobby }))
 ];
+
+// 模拟按元素授权的浏览器。只有真实点按可首次播放，解锁后仍由 Chrome 解码并发出 playing。
+async function checkMobileAudio(browser) {
+  const page = await browser.newPage({ isMobile: true, hasTouch: true, viewport: {width: 390, height: 844} });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.setDefaultTimeout(5000);
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'audioSession', {value: location.search ? undefined : {type: 'auto'}});
+      const start = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        window.fxContext = this.context;
+        return start.apply(this, args);
+      };
+      const play = HTMLMediaElement.prototype.play;
+      const allowed = new Set();
+      const heard = new Set();
+      let denyOnce = !!location.search;
+      window.audioProbe = () => ({
+        session: navigator.audioSession?.type,
+        ready: [...allowed].map(clip => clip.src.split('/').pop()).sort(),
+        active: [...allowed].filter(clip => !clip.paused).length,
+        started: heard.size
+      });
+      HTMLMediaElement.prototype.play = function (...args) {
+        if (!allowed.has(this)) {
+          const event = window.event;
+          const tap = event?.isTrusted && ['click', 'pointerup', 'touchend'].includes(event.type);
+          const denied = denyOnce && this.src.endsWith('/March.mp3');
+          if (denied) denyOnce = false;
+          if (!tap || denied) return Promise.reject(new DOMException('需要点按', 'NotAllowedError'));
+          allowed.add(this);
+          this.addEventListener('playing', () => {
+            if (!this.paused && !this.muted && this.volume > 0) heard.add(this);
+          });
+        }
+        return play.apply(this, args);
+      };
+    });
+    const tap = key => page.locator('[data-act="' + key + '"]').tap();
+    const probe = () => page.evaluate(() => window.audioProbe());
+    const show = visible => page.evaluate(value => {
+      Object.defineProperty(document, 'hidden', {configurable: true, value: !value});
+      Object.defineProperty(document, 'visibilityState', {configurable: true, value: value ? 'visible' : 'hidden'});
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, visible);
+    const url = pathToFileURL(resolve(web, 'index.html')).href;
+    const ready = ['Fanfare.mp3', 'Fanfare.mp3', 'Laugh.mp3', 'March.mp3'];
+    await page.goto(url + '#game-0');
+    await show(false);
+    await show(true);
+    assert.deepEqual(await probe(), {session: 'auto', ready: [], active: 0, started: 0});
+    await tap('stake-20');
+    assert.deepEqual(await probe(), {session: 'playback', ready, active: 0, started: 0});
+
+    // 在手势之外依次触发四个声音，不能用预热时调用过 play 代替真正起播。
+    for (const [index, cue] of ['loop', 'laugh', 'march', 'rail-win'].entries()) {
+      await page.evaluate(name => {
+        SlotFX.music(false);
+        SlotFX.silenceCues();
+        if (name === 'loop') SlotFX.music(true);
+        else SlotFX.payout(name === 'march', name === 'laugh', name === 'rail-win');
+      }, cue);
+      await page.waitForFunction(count => window.audioProbe().started === count, index + 1);
+    }
+    await show(false);
+    assert.deepEqual(await probe(), {session: 'auto', ready, active: 0, started: 4});
+    // 挂起按键音使用的真实上下文，核对回到前台时音频时钟恢复。
+    await page.evaluate(() => window.fxContext.suspend());
+    await show(true);
+    await page.waitForFunction(() => window.fxContext.state === 'running');
+    assert.equal((await probe()).session, 'playback');
+    await tap('audio');
+    assert.equal((await probe()).session, 'auto');
+    await page.reload();
+    await tap('stake-20');
+    assert.deepEqual(await probe(), {session: 'auto', ready: [], active: 0, started: 0});
+    assert.equal(await page.evaluate(() => !!window.fxContext), false);
+
+    // 保留静音存档，在没有 Audio Session API 的环境下开声，首次被拒的元素须可重试。
+    await page.goto(url + '?no-session#game-0');
+    assert.equal(await page.locator('[data-act=audio]').getAttribute('aria-pressed'), 'false');
+    await tap('audio');
+    assert.deepEqual((await probe()).ready, ready.slice(0, 3));
+    await tap('stake-20');
+    assert.deepEqual((await probe()).ready, ready);
+    await page.evaluate(() => { SlotFX.payout(true, false); });
+    await page.waitForFunction(() => window.audioProbe().started === 1);
+    assert.deepEqual(errors, []);
+    console.log('通过 触控音频解锁、后台恢复、静音存档和拒播重试');
+  } finally {
+    await page.close();
+  }
+}
 
 // 每个入口使用独立的临时浏览器环境，只在该环境里做坏档及固定盘面测试。
 async function check(browser, { file, preview, touch }) {
@@ -1529,6 +1625,7 @@ async function main() {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   try {
     console.log('Chrome', browser.version());
+    await checkMobileAudio(browser);
     const errors = [];
     // 便携文件内嵌多张图集，批量验收时限制解码并发。
     for (let i = 0; i < entries.length; i += 4) {
@@ -1543,7 +1640,7 @@ async function main() {
 
 // macOS 上 Chrome 的崩溃报告进程可能继续持有输出管道。等全部断言及浏览器关闭完成后收尾。
 main().then(
-  () => process.stdout.write('全部入口验收通过，浏览器已关闭。\n', () => process.exit(0)),
+  () => process.stdout.write((audioOnly ? '音频专项' : '全部入口') + '验收通过，浏览器已关闭。\n', () => process.exit(0)),
   error => {
     console.error(error);
     process.stderr.write('', () => process.exit(1));

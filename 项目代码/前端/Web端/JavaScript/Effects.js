@@ -12,6 +12,51 @@
   let railWin;
   let laugh;
   let trainLevel;
+  let previousSession;
+  const prepared = new Set();
+
+  function mediaSession(active) {
+    try {
+      const session = navigator.audioSession;
+      if (!session) return;
+      if (active) {
+        previousSession ??= session.type;
+        if (session.type !== 'playback') session.type = 'playback';
+      } else if (previousSession != null) {
+        if (session.type === 'playback') session.type = previousSession;
+        previousSession = undefined;
+      }
+    } catch {
+      // 部分浏览器只允许由宿主管理音频会话。
+    }
+  }
+
+  function playMedia(clip, prime = false) {
+    const request = clip.play();
+    if (prime) clip.pause();
+    request.catch(error => {
+      // 点按时同步暂停会主动中断请求。真正被拒的元素留到下一次点按重试。
+      if (error.name === 'AbortError') return;
+      prepared.delete(clip);
+      if (!prime && clip.paused) clip.onended?.();
+      console.warn('Audio playback failed', clip.dataset.cue || 'music', error.name);
+    });
+  }
+
+  function prepareMedia() {
+    // Safari 按元素授权。免费局循环和金矿结算虽共用文件，也要分别解锁。
+    fanfare ??= new Audio(window.slotMusic || 'Assets/Fanfare.mp3');
+    fanfare.loop = true;
+    railWin ??= new Audio(window.slotMusic || 'Assets/Fanfare.mp3');
+    march ??= new Audio(window.slotMarch || 'Assets/March.mp3');
+    laugh ??= new Audio(window.slotLaugh || 'Assets/Laugh.mp3');
+    for (const clip of [fanfare,railWin,march,laugh]) {
+      if (prepared.has(clip) || !clip.paused) continue;
+      prepared.add(clip);
+      playMedia(clip,true);
+    }
+  }
+
   function silenceCues() {
     stopHooves();
     for (const clip of [march,laugh,railWin]) {
@@ -25,26 +70,22 @@
     clip.dataset.cue = name;
     clip.currentTime = 0;
     clip.volume = level;
-    clip.play().catch(() => {});
+    playMedia(clip);
   }
 
   function payout(withMarch,withLaugh,withRailWin = false) {
     if (!enabled || document.hidden) return;
     if (withRailWin) {
       music(false);
-      railWin ??= new Audio(window.slotMusic || 'Assets/Fanfare.mp3');
       cue('rail-win',railWin,.56);
     }
     if (withMarch) {
-      march ??= new Audio(window.slotMarch || 'Assets/March.mp3');
-      march.loop = false;
       // 免费局开场或结算与进行曲重合时只保留一个主旋律。
       if (fanfare) fanfare.volume = 0;
       march.onended = () => { if (fanfare) fanfare.volume = .38; };
       cue('march',march,.60);
     }
     if (withLaugh) {
-      laugh ??= new Audio(window.slotLaugh || 'Assets/Laugh.mp3');
       if (trainLevel) trainLevel.gain.value = .26;
       if (fanfare) fanfare.volume = .08;
       laugh.onended = () => {
@@ -74,15 +115,11 @@
   }
 
   function music(active) {
-    if (railPlaying()) return;
-    if (active && enabled) {
-      if (!fanfare) {
-        fanfare = new Audio(window.slotMusic || 'Assets/Fanfare.mp3');
-        fanfare.loop = true;
-      }
+    if (!fanfare || (active && railPlaying())) return;
+    if (active && enabled && !document.hidden) {
       fanfare.volume = marching() ? 0 : laughing() ? .08 : .38;
-      if (fanfare.paused) fanfare.play().catch(() => {});
-    } else if (fanfare && !fanfare.paused) {
+      if (fanfare.paused) playMedia(fanfare);
+    } else if (!fanfare.paused) {
       fanfare.pause();
       fanfare.currentTime = 0;
     }
@@ -92,27 +129,35 @@
   const wave = cycles => Math.sin(2 * Math.PI * cycles);
   const noise = () => Math.random() * 2 - 1;
 
-  function enable(on) {
+  function enable(on, gesture = true) {
     enabled = false;
+    if (!on || document.hidden) {
+      mediaSession(false);
+      music(false);
+      silenceCues();
+      haltTrain();
+      for (const sound of playing) sound.stop();
+      playing.clear();
+      return;
+    }
+    // 从后台返回只恢复已经由用户启动的音频，不在首次展示时抢占播放。
+    if (!gesture && !context) return;
+    mediaSession(true);
     try {
-      if (!on) {
-        music(false);
-        silenceCues();
-        haltTrain();
-        for (const sound of playing) sound.stop();
-        playing.clear();
-        return;
-      }
       if (!context || context.state === 'closed') {
         context = new (window.AudioContext || window.webkitAudioContext)();
         trainLevel = context.createGain();
         trainLevel.connect(context.destination);
         clips.clear();
       }
-      if (context.state !== 'running') context.resume().catch(() => {});
+      if (context.state !== 'running') {
+        context.resume().catch(error => console.warn('Audio resume failed', error.name));
+      }
+      if (gesture) prepareMedia();
       enabled = true;
-    } catch {
-      // 浏览器禁用声音时仍可正常游戏。
+    } catch (error) {
+      mediaSession(false);
+      console.warn('Audio initialization failed', error.name);
     }
   }
 
